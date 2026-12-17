@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen4-contextlab"
+version = "0.1.0"
+description = "Measure the cost of a correct, cited long-context answer."
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+contextlab = "contextlab.cli:main"
+
+[tool.setuptools]
+packages = ["contextlab"]
