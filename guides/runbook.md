@@ -22,7 +22,8 @@ The [compute plan](budget.md) sets a 750 GPU-hour ceiling for the entire study. 
 Build [llama.cpp](https://github.com/ggml-org/llama.cpp) with CUDA support and a revision supporting the Qwen4 MoE architecture. Make sure `llama-server` is on your PATH. Check `llama-server --help` for supported flags. Record a commit SHA, all model file hashes and the actual chat template. If a feature is unavailable, mark that cell unsupported.
 
 ```bash
-mkdir -p runs\npython3 -m contextlab preflight > runs/hardware.json
+mkdir -p runs
+python3 -m contextlab preflight > runs/hardware.json
 bash scripts/snapshot.sh models/*.gguf > runs/environment.txt
 bash scripts/monitor.sh > runs/telemetry.csv
 ```

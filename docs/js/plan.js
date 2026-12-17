@@ -70,5 +70,282 @@ const allocation = {
     "reserve_hours": 0,
     "total_gpu_hours": 2.0,
     "ceiling_hours": 750
-  }
+  },
+  "weights": [
+    "Q2_K",
+    "Q4_K_M"
+  ],
+  "profiles": {
+    "auto": [
+      "-ngl",
+      "auto"
+    ],
+    "host8": [
+      "-ngl",
+      "auto",
+      "--n-cpu-moe",
+      "8"
+    ],
+    "kv8": [
+      "-ngl",
+      "auto",
+      "-fa",
+      "on",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0"
+    ]
+  },
+  "examples": {
+    "10": {
+      "en": {
+        "seed": 0,
+        "target": "R-9C1E65C958C6",
+        "answer": "894772",
+        "citation": "S000003",
+        "decoy": 3,
+        "records": [
+          "[S000001] Station R-AB619698D16C recorded 985440 particles on retest. The initial count was 044589.",
+          "[S000002] Station R-C39D84852DBD recorded 503958 particles on retest. The initial count was 859305.",
+          "[S000003] Station R-9C1E65C958C6 recorded 894772 particles on retest. The initial count was 277498.",
+          "[S000004] Station R-9C1E65C958C6B recorded 541001 particles on retest. The initial count was 100145.",
+          "[S000005] Station R-96BE5B5A4AE6 recorded 142450 particles on retest. The initial count was 054241.",
+          "[S000006] Station R-3B2459B32728 recorded 371493 particles on retest. The initial count was 394173.",
+          "[S000007] Station R-D697CD322FE4 recorded 636110 particles on retest. The initial count was 011636.",
+          "[S000008] Station R-92F51B3E7E36 recorded 609532 particles on retest. The initial count was 235906.",
+          "[S000009] Station R-39C0154B7C4A recorded 524604 particles on retest. The initial count was 406425.",
+          "[S000010] Station R-734DEE4F3D46 recorded 921872 particles on retest. The initial count was 278129.",
+          "[S000011] Station R-999FFF97346F recorded 970163 particles on retest. The initial count was 361079.",
+          "[S000012] Station R-F7FAF6E4F597 recorded 418046 particles on retest. The initial count was 640814.",
+          "[S000013] Station R-47B5772EC2B4 recorded 599748 particles on retest. The initial count was 847995.",
+          "[S000014] Station R-672C82BE93A1 recorded 475441 particles on retest. The initial count was 144574.",
+          "[S000015] Station R-A0C2DE9673DB recorded 711720 particles on retest. The initial count was 027117.",
+          "[S000016] Station R-903673921825 recorded 329053 particles on retest. The initial count was 350923.",
+          "[S000017] Station R-C85831918200 recorded 629202 particles on retest. The initial count was 202926.",
+          "[S000018] Station R-C9EBE775C2A9 recorded 246039 particles on retest. The initial count was 930642.",
+          "[S000019] Station R-A5E29F6A6BB5 recorded 395528 particles on retest. The initial count was 825593.",
+          "[S000020] Station R-3428F808BCEC recorded 246534 particles on retest. The initial count was 435642.",
+          "[S000021] Station R-14A98CEE80B3 recorded 892518 particles on retest. The initial count was 815298."
+        ]
+      },
+      "zh": {
+        "seed": 1,
+        "target": "R-376F0AB86A90",
+        "answer": "988598",
+        "citation": "S000003",
+        "decoy": 3,
+        "records": [
+          "[S000001] 站点 R-FA3BDC05F0AE 在复测中记录了 240891 个粒子。初测值为 198042。",
+          "[S000002] 站点 R-DEC110941B29 在复测中记录了 696853 个粒子。初测值为 358696。",
+          "[S000003] 站点 R-376F0AB86A90 在复测中记录了 988598 个粒子。初测值为 895889。",
+          "[S000004] 站点 R-376F0AB86A90B 在复测中记录了 941235 个粒子。初测值为 532149。",
+          "[S000005] 站点 R-DA21FC6B27C1 在复测中记录了 900875 个粒子。初测值为 578009。",
+          "[S000006] 站点 R-D24E809F14B1 在复测中记录了 166172 个粒子。初测值为 271661。",
+          "[S000007] 站点 R-5441B78E445C 在复测中记录了 367459 个粒子。初测值为 954763。",
+          "[S000008] 站点 R-D6F6F29EBA64 在复测中记录了 223646 个粒子。初测值为 646322。",
+          "[S000009] 站点 R-F14D562FDB8A 在复测中记录了 619501 个粒子。初测值为 105916。",
+          "[S000010] 站点 R-2C9399A043EA 在复测中记录了 897926 个粒子。初测值为 629798。",
+          "[S000011] 站点 R-72966B457E36 在复测中记录了 571325 个粒子。初测值为 523175。",
+          "[S000012] 站点 R-6E2AB4C718A1 在复测中记录了 595185 个粒子。初测值为 581595。",
+          "[S000013] 站点 R-85D65A76E659 在复测中记录了 783244 个粒子。初测值为 442387。",
+          "[S000014] 站点 R-F995564385D2 在复测中记录了 498055 个粒子。初测值为 550894。",
+          "[S000015] 站点 R-9A2AD900AF31 在复测中记录了 927036 个粒子。初测值为 630729。",
+          "[S000016] 站点 R-B07CB6BF4B7F 在复测中记录了 320153 个粒子。初测值为 351023。",
+          "[S000017] 站点 R-F849B941425B 在复测中记录了 198418 个粒子。初测值为 814891。",
+          "[S000018] 站点 R-A04FC49FDA29 在复测中记录了 611554 个粒子。初测值为 455116。",
+          "[S000019] 站点 R-61B81F6F91D4 在复测中记录了 129724 个粒子。初测值为 427921。",
+          "[S000020] 站点 R-9EC84D167D13 在复测中记录了 976363 个粒子。初测值为 363679。",
+          "[S000021] 站点 R-7C917990E63C 在复测中记录了 508744 个粒子。初测值为 447805。"
+        ]
+      }
+    },
+    "50": {
+      "en": {
+        "seed": 2,
+        "target": "R-54CA2A16712B",
+        "answer": "995310",
+        "citation": "S000011",
+        "decoy": 11,
+        "records": [
+          "[S000001] Station R-35827AE4721F recorded 990298 particles on retest. The initial count was 892099.",
+          "[S000002] Station R-0925665A3979 recorded 159298 particles on retest. The initial count was 892951.",
+          "[S000003] Station R-71868517EE36 recorded 196033 particles on retest. The initial count was 330691.",
+          "[S000004] Station R-A19A2FD2BA26 recorded 188994 particles on retest. The initial count was 499881.",
+          "[S000005] Station R-BD03055F5239 recorded 478596 particles on retest. The initial count was 695874.",
+          "[S000006] Station R-A46C870FBF2F recorded 976084 particles on retest. The initial count was 480679.",
+          "[S000007] Station R-7EC71B695E58 recorded 277297 particles on retest. The initial count was 792772.",
+          "[S000008] Station R-404983B09E52 recorded 871720 particles on retest. The initial count was 027178.",
+          "[S000009] Station R-0447058EB678 recorded 948258 particles on retest. The initial count was 852849.",
+          "[S000010] Station R-8D4C6AC85CF9 recorded 802263 particles on retest. The initial count was 362208.",
+          "[S000011] Station R-54CA2A16712B recorded 995310 particles on retest. The initial count was 013599.",
+          "[S000012] Station R-54CA2A16712BB recorded 423104 particles on retest. The initial count was 401324.",
+          "[S000013] Station R-5A00927FA213 recorded 363804 particles on retest. The initial count was 408363.",
+          "[S000014] Station R-A058CB3E0E20 recorded 735378 particles on retest. The initial count was 873537.",
+          "[S000015] Station R-3BD2555BBAF6 recorded 322527 particles on retest. The initial count was 725223.",
+          "[S000016] Station R-96793624E22E recorded 736277 particles on retest. The initial count was 772637.",
+          "[S000017] Station R-B3776B017919 recorded 137470 particles on retest. The initial count was 074731.",
+          "[S000018] Station R-B5144185053A recorded 709436 particles on retest. The initial count was 634907.",
+          "[S000019] Station R-BB61B8C02A82 recorded 814338 particles on retest. The initial count was 833418.",
+          "[S000020] Station R-99F18E8D4F6F recorded 266076 particles on retest. The initial count was 670662.",
+          "[S000021] Station R-AF7F97C75456 recorded 551589 particles on retest. The initial count was 985155."
+        ]
+      },
+      "zh": {
+        "seed": 3,
+        "target": "R-97BDFB1DDC79",
+        "answer": "735017",
+        "citation": "S000011",
+        "decoy": 11,
+        "records": [
+          "[S000001] 站点 R-D7F84907F73E 在复测中记录了 349523 个粒子。初测值为 325943。",
+          "[S000002] 站点 R-43B6B70EBA9D 在复测中记录了 721429 个粒子。初测值为 924127。",
+          "[S000003] 站点 R-3473540448BD 在复测中记录了 670665 个粒子。初测值为 566076。",
+          "[S000004] 站点 R-610C3B3B2DF5 在复测中记录了 236758 个粒子。初测值为 857632。",
+          "[S000005] 站点 R-4BC1954BA4F9 在复测中记录了 487926 个粒子。初测值为 629784。",
+          "[S000006] 站点 R-ED2EF0B22780 在复测中记录了 733256 个粒子。初测值为 652337。",
+          "[S000007] 站点 R-5F46A423D226 在复测中记录了 597081 个粒子。初测值为 180795。",
+          "[S000008] 站点 R-F3225DF06B90 在复测中记录了 756115 个粒子。初测值为 511657。",
+          "[S000009] 站点 R-2D2F67F5AE1C 在复测中记录了 709067 个粒子。初测值为 760907。",
+          "[S000010] 站点 R-ED465E946CC2 在复测中记录了 168711 个粒子。初测值为 117861。",
+          "[S000011] 站点 R-97BDFB1DDC79 在复测中记录了 735017 个粒子。初测值为 710537。",
+          "[S000012] 站点 R-97BDFB1DDC79B 在复测中记录了 113807 个粒子。初测值为 708311。",
+          "[S000013] 站点 R-ABF4DB669A55 在复测中记录了 978149 个粒子。初测值为 941879。",
+          "[S000014] 站点 R-E2D748D95172 在复测中记录了 592025 个粒子。初测值为 520295。",
+          "[S000015] 站点 R-9F514B0C0F96 在复测中记录了 371952 个粒子。初测值为 259173。",
+          "[S000016] 站点 R-2676A716F4D2 在复测中记录了 677539 个粒子。初测值为 935776。",
+          "[S000017] 站点 R-EFA912AF33EB 在复测中记录了 345713 个粒子。初测值为 317543。",
+          "[S000018] 站点 R-4A1390E23946 在复测中记录了 301058 个粒子。初测值为 850103。",
+          "[S000019] 站点 R-215904620190 在复测中记录了 851984 个粒子。初测值为 489158。",
+          "[S000020] 站点 R-ADF637CA6DD7 在复测中记录了 593107 个粒子。初测值为 701395。",
+          "[S000021] 站点 R-1412F48261C3 在复测中记录了 667252 个粒子。初测值为 252766。"
+        ]
+      }
+    },
+    "90": {
+      "en": {
+        "seed": 10,
+        "target": "R-31D15EA59ABB",
+        "answer": "443694",
+        "citation": "S000019",
+        "decoy": 19,
+        "records": [
+          "[S000001] Station R-FA70CE761199 recorded 699159 particles on retest. The initial count was 951996.",
+          "[S000002] Station R-9019426ECF17 recorded 134167 particles on retest. The initial count was 761431.",
+          "[S000003] Station R-04F63E2B21DE recorded 549722 particles on retest. The initial count was 227945.",
+          "[S000004] Station R-925D03A08E2E recorded 606002 particles on retest. The initial count was 200606.",
+          "[S000005] Station R-AE15118D9B6A recorded 706172 particles on retest. The initial count was 271607.",
+          "[S000006] Station R-F3D0121EEE18 recorded 115552 particles on retest. The initial count was 255511.",
+          "[S000007] Station R-10DCFFFEF631 recorded 316109 particles on retest. The initial count was 901613.",
+          "[S000008] Station R-C2D7B45CBC5C recorded 585050 particles on retest. The initial count was 050585.",
+          "[S000009] Station R-C85CB40280F7 recorded 952829 particles on retest. The initial count was 928259.",
+          "[S000010] Station R-B95743D678C2 recorded 615161 particles on retest. The initial count was 161516.",
+          "[S000011] Station R-20FC5AFC8FF5 recorded 963595 particles on retest. The initial count was 595369.",
+          "[S000012] Station R-D0CB4A6F62B4 recorded 391001 particles on retest. The initial count was 100193.",
+          "[S000013] Station R-CB7882BC1A43 recorded 785215 particles on retest. The initial count was 512587.",
+          "[S000014] Station R-9534D3B684BA recorded 949995 particles on retest. The initial count was 599949.",
+          "[S000015] Station R-06CE04F2986E recorded 268012 particles on retest. The initial count was 210862.",
+          "[S000016] Station R-CB0148348555 recorded 136074 particles on retest. The initial count was 470631.",
+          "[S000017] Station R-5686B7B59D04 recorded 645961 particles on retest. The initial count was 169546.",
+          "[S000018] Station R-14B712D330E9 recorded 613891 particles on retest. The initial count was 198316.",
+          "[S000019] Station R-31D15EA59ABB recorded 443694 particles on retest. The initial count was 496344.",
+          "[S000020] Station R-31D15EA59ABBB recorded 179785 particles on retest. The initial count was 587971.",
+          "[S000021] Station R-141FF2C33F19 recorded 362140 particles on retest. The initial count was 041263."
+        ]
+      },
+      "zh": {
+        "seed": 5,
+        "target": "R-9994EE29066C",
+        "answer": "218705",
+        "citation": "S000019",
+        "decoy": 19,
+        "records": [
+          "[S000001] 站点 R-BB711C525153 在复测中记录了 753159 个粒子。初测值为 951357。",
+          "[S000002] 站点 R-7991D866D587 在复测中记录了 367853 个粒子。初测值为 358763。",
+          "[S000003] 站点 R-E177C836825E 在复测中记录了 877820 个粒子。初测值为 028778。",
+          "[S000004] 站点 R-F29AA726B3CE 在复测中记录了 475951 个粒子。初测值为 159574。",
+          "[S000005] 站点 R-E3EC76858E52 在复测中记录了 933820 个粒子。初测值为 028339。",
+          "[S000006] 站点 R-0FAB7F476B73 在复测中记录了 823985 个粒子。初测值为 589328。",
+          "[S000007] 站点 R-0427E83248F3 在复测中记录了 982388 个粒子。初测值为 883289。",
+          "[S000008] 站点 R-C2F2CB22C7D7 在复测中记录了 875839 个粒子。初测值为 938578。",
+          "[S000009] 站点 R-7A18622FF523 在复测中记录了 783704 个粒子。初测值为 407387。",
+          "[S000010] 站点 R-6104DDAF968D 在复测中记录了 655787 个粒子。初测值为 787556。",
+          "[S000011] 站点 R-93FC005E4AC3 在复测中记录了 130414 个粒子。初测值为 414031。",
+          "[S000012] 站点 R-4F7B4E488647 在复测中记录了 981168 个粒子。初测值为 861189。",
+          "[S000013] 站点 R-F40D0F5FDE50 在复测中记录了 588240 个粒子。初测值为 042885。",
+          "[S000014] 站点 R-A93D0D79339A 在复测中记录了 913651 个粒子。初测值为 156319。",
+          "[S000015] 站点 R-C1687A630B7A 在复测中记录了 361150 个粒子。初测值为 051163。",
+          "[S000016] 站点 R-F93812FBB6C9 在复测中记录了 780499 个粒子。初测值为 994087。",
+          "[S000017] 站点 R-39C54FC9B014 在复测中记录了 154372 个粒子。初测值为 273451。",
+          "[S000018] 站点 R-624159DC2E21 在复测中记录了 264470 个粒子。初测值为 074462。",
+          "[S000019] 站点 R-9994EE29066C 在复测中记录了 218705 个粒子。初测值为 507812。",
+          "[S000020] 站点 R-9994EE29066CB 在复测中记录了 489853 个粒子。初测值为 358984。",
+          "[S000021] 站点 R-8B6577F3216A 在复测中记录了 591854 个粒子。初测值为 458195。"
+        ]
+      }
+    },
+    "absent": {
+      "en": {
+        "seed": 4,
+        "target": "R-C3990FEAF60B",
+        "answer": "UNKNOWN",
+        "citation": "NONE",
+        "decoy": 19,
+        "records": [
+          "[S000001] Station R-286AD6E571A6 recorded 347514 particles on retest. The initial count was 415743.",
+          "[S000002] Station R-C5097D026118 recorded 418031 particles on retest. The initial count was 130814.",
+          "[S000003] Station R-A5449F7CE447 recorded 208177 particles on retest. The initial count was 771802.",
+          "[S000004] Station R-2C2205DC3AB5 recorded 856250 particles on retest. The initial count was 052658.",
+          "[S000005] Station R-5166AB184FC9 recorded 515297 particles on retest. The initial count was 792515.",
+          "[S000006] Station R-E1998B62A512 recorded 602140 particles on retest. The initial count was 041206.",
+          "[S000007] Station R-DB780F0D5436 recorded 262500 particles on retest. The initial count was 005262.",
+          "[S000008] Station R-2BDBC93F423D recorded 194476 particles on retest. The initial count was 674491.",
+          "[S000009] Station R-4A772960FF2B recorded 169746 particles on retest. The initial count was 647961.",
+          "[S000010] Station R-0CF8720667F0 recorded 120779 particles on retest. The initial count was 977021.",
+          "[S000011] Station R-73A5580E19F8 recorded 521098 particles on retest. The initial count was 890125.",
+          "[S000012] Station R-135CDEB54649 recorded 676089 particles on retest. The initial count was 980676.",
+          "[S000013] Station R-E471B3CA2C9E recorded 403432 particles on retest. The initial count was 234304.",
+          "[S000014] Station R-90FA764C92F5 recorded 939335 particles on retest. The initial count was 533939.",
+          "[S000015] Station R-33F7AA32A3C4 recorded 902331 particles on retest. The initial count was 133209.",
+          "[S000016] Station R-14D18A7F47BC recorded 161705 particles on retest. The initial count was 507161.",
+          "[S000017] Station R-65BBF30562E8 recorded 332708 particles on retest. The initial count was 807233.",
+          "[S000018] Station R-4D7D53AD5064 recorded 645615 particles on retest. The initial count was 516546.",
+          "[S000019] Station R-37C05EE598B9 recorded 662749 particles on retest. The initial count was 947266.",
+          "[S000020] Station R-C3990FEAF60BB recorded 477744 particles on retest. The initial count was 447774.",
+          "[S000021] Station R-DD7E4D68D0F8 recorded 390122 particles on retest. The initial count was 221093."
+        ]
+      },
+      "zh": {
+        "seed": 9,
+        "target": "R-AE31575F202A",
+        "answer": "UNKNOWN",
+        "citation": "NONE",
+        "decoy": 11,
+        "records": [
+          "[S000001] 站点 R-0BAE223AD0CC 在复测中记录了 585498 个粒子。初测值为 894585。",
+          "[S000002] 站点 R-40B57BB1640F 在复测中记录了 743002 个粒子。初测值为 200347。",
+          "[S000003] 站点 R-D985F636886C 在复测中记录了 491445 个粒子。初测值为 544194。",
+          "[S000004] 站点 R-5892E19BAF6B 在复测中记录了 380110 个粒子。初测值为 011083。",
+          "[S000005] 站点 R-DBB05CF9FE1A 在复测中记录了 245269 个粒子。初测值为 962542。",
+          "[S000006] 站点 R-50114E42EA2C 在复测中记录了 295187 个粒子。初测值为 781592。",
+          "[S000007] 站点 R-3D2E7E3EA1EF 在复测中记录了 809512 个粒子。初测值为 215908。",
+          "[S000008] 站点 R-0D4074D4D682 在复测中记录了 106747 个粒子。初测值为 747601。",
+          "[S000009] 站点 R-52F19F504D35 在复测中记录了 454760 个粒子。初测值为 067454。",
+          "[S000010] 站点 R-332651301734 在复测中记录了 627205 个粒子。初测值为 502726。",
+          "[S000011] 站点 R-B999A91331C0 在复测中记录了 586247 个粒子。初测值为 742685。",
+          "[S000012] 站点 R-AE31575F202AB 在复测中记录了 734072 个粒子。初测值为 270437。",
+          "[S000013] 站点 R-2F697DDDB357 在复测中记录了 184740 个粒子。初测值为 047481。",
+          "[S000014] 站点 R-42661674AD44 在复测中记录了 450249 个粒子。初测值为 942054。",
+          "[S000015] 站点 R-9609F6F9F4D3 在复测中记录了 681194 个粒子。初测值为 491186。",
+          "[S000016] 站点 R-1AB3AC37F3F6 在复测中记录了 746604 个粒子。初测值为 406647。",
+          "[S000017] 站点 R-69A8B9662583 在复测中记录了 834106 个粒子。初测值为 601438。",
+          "[S000018] 站点 R-721E780F1F2D 在复测中记录了 142882 个粒子。初测值为 288241。",
+          "[S000019] 站点 R-5F816C22C794 在复测中记录了 863564 个粒子。初测值为 465368。",
+          "[S000020] 站点 R-1284BD3FF91C 在复测中记录了 497430 个粒子。初测值为 034794。",
+          "[S000021] 站点 R-41F928A4A6C1 在复测中记录了 277643 个粒子。初测值为 346772。"
+        ]
+      }
+    }
+  },
+  "mock": "{\"id\":\"mock/0\",\"cell\":\"fixture\",\"status\":\"ok\",\"language\":\"en\",\"depth\":0.1,\"answerable\":true,\"verified\":true,\"abstained\":false,\"elapsed_s\":1}\n{\"id\":\"mock/1\",\"cell\":\"fixture\",\"status\":\"error\",\"language\":\"zh\",\"depth\":0.9,\"answerable\":true,\"verified\":false,\"abstained\":false,\"elapsed_s\":2}\n{\"id\":\"mock/2\",\"cell\":\"fixture\",\"status\":\"ok\",\"language\":\"en\",\"depth\":0.5,\"answerable\":false,\"verified\":false,\"abstained\":true,\"elapsed_s\":3}\n"
 };

@@ -44,21 +44,33 @@ if (typeof document !== 'undefined') {
   const input = document.querySelector('#ledger');
   const message = document.querySelector('#summary');
   const table = document.querySelector('#compare');
+  function display(text, title) {
+    const data = summarizeLedger(text);
+    const body = table.querySelector('tbody');
+    body.replaceChildren();
+    for (const fields of data) {
+      const tr = body.insertRow();
+      for (const value of fields) tr.insertCell().textContent = value;
+    }
+    table.hidden = false;
+    message.textContent = title+' · '+data.length+' configuration(s). Rate uses answerable trials only.';
+  }
+  let revision = 0;
+  document.querySelector('#show-fixture').addEventListener('click', () => {
+    revision++;
+    input.value = '';
+    display(allocation.mock, 'Synthetic example');
+  });
   input.addEventListener('change',async () => {
+    const ticket = ++revision;
     table.hidden = true;
+    message.textContent = '';
     const file = input.files[0];
     if (!file) return;
     try {
       if (file.size > 32 * 1024 * 1024) throw Error('Choose a ledger smaller than 32 MiB.');
-      const data = summarizeLedger(await file.text());
-      const body = table.querySelector('tbody');
-      body.replaceChildren();
-      for (const fields of data) {
-        const tr = body.insertRow();
-        for (const value of fields) tr.insertCell().textContent = value;
-      }
-      table.hidden = false;
-      message.textContent = 'Local preview · '+data.length+' configuration(s). Rate uses answerable trials only.';
-    } catch(e) { message.textContent = e.message; }
+      const text = await file.text();
+      if (ticket === revision) display(text, 'Local preview');
+    } catch(e) { if (ticket === revision) message.textContent = e.message; }
   });
 }

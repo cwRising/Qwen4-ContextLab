@@ -9,12 +9,13 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cwRising/Qwen4-ContextLab/main/assets/site.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#101d3a">
-<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="study.css">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#"><img src="assets/logo.png" alt="">Qwen4 <b>ContextLab</b></a>
-<div class="navlinks"><a href="#compute">Compute plan</a><a href="#cloud">Cloud guides</a><a href="#evidence">Evidence test</a><a href="#cost">Cost model</a><a href="#viewer">Results</a><a href="#method">Protocol</a></div>
+<div class="navlinks" id="section-links"><a href="#compute">Compute plan</a><a href="#cloud">Cloud guides</a><a href="#evidence">Evidence test</a><a href="#cost">Cost model</a><a href="#viewer">Results</a><a href="#builder">Setup</a><a href="#faq">FAQ</a></div>
 <a class="code" href="https://github.com/cwRising/Qwen4-ContextLab"><svg aria-hidden="true" width="19" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.6 11.6 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg> GitHub ↗</a>
+<button id="menu-toggle" aria-expanded="false" aria-controls="section-links" aria-label="Page sections"><svg width="19" height="18" aria-hidden="true" viewBox="0 0 20 18"><path d="M1 3H19 M1 9H19 M1 15H19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 </nav></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -73,7 +74,31 @@
 <div class="records"><div class="bar"><small>FIELD NOTES</small><small id="index"></small></div><div id="notes"></div></div>
 <div class="challenge"><h3 id="question"></h3><div id="choices"></div><div class="feedback" role="status" id="result"></div><button id="next">Next sample →</button></div>
 </div></section>
-<section class="tint" id="cost"><div class="wrap block"><small>03 / COST MODEL</small>
+<section id="depth" aria-labelledby="depth-title">
+<div class="wrap block">
+<small>03 / EVIDENCE POSITION</small>
+<h2 id="depth-title">Where is the answer hiding?</h2>
+<p>Two station IDs differ by a single letter. Follow the matching record through a short document, then remove it to see what a correct abstention looks like.</p>
+<div class="depth-card">
+<div class="depth-controls">
+<div class="switcher" id="depth-options" role="group" aria-label="Location of the source">
+<button data-pos="10">Start · 10%</button><button data-pos="50" aria-pressed="true">Middle · 50%</button><button data-pos="90">End · 90%</button><button data-pos="absent">Missing</button>
+</div>
+<div class="switcher" id="languages" role="group" aria-label="Record language">
+<button data-lang="en" aria-pressed="true">English</button><button data-lang="zh" lang="zh">中文</button>
+</div></div>
+<div class="trace">
+<div class="bar"><small id="sample-target"></small><small id="seed"></small></div>
+<div id="pages" role="group" aria-label="Select any of the 21 records to read it"></div>
+<div class="key"><span>Source</span><span>Near match</span><span>Other record</span></div>
+</div>
+<div class="snippet" aria-live="polite"><div><small id="record-tag"></small><p id="record-text"></p></div>
+<div class="expected"><small>EXPECTED REPLY</small><code id="expected"></code></div></div>
+</div>
+<p class="fine">Select a record to inspect it. These 21-record examples use the benchmark generator. Depth describes a position in the record list. Actual token offsets vary.</p>
+</div>
+</section>
+<section class="tint" id="cost"><div class="wrap block"><small>04 / COST MODEL</small>
 <h2>What does one verified answer cost?</h2>
 <p>Change the assumptions to compare scenarios. An answer counts only when its value and source ID both match. All attempts consume time.</p>
 <div class="panel cost">
@@ -85,14 +110,17 @@
 </div><div class="total"><small>USD PER VERIFIED ANSWER</small><output id="dollars"></output><div id="caption"></div></div></div>
 <p class="fine">Illustrative inputs only. No measured results, live prices or funding commitments.</p>
 <div id="viewer">
-<small>04 / RESULTS VIEWER</small>
+<small>05 / RESULTS VIEWER</small>
 <h2>Inspect your own run.</h2>
 <p>Open a ContextLab JSONL ledger to compare configurations. Processing stays on this device. The example file contains three synthetic test rows.</p>
-<div class="filebar"><input type="file" accept=".jsonl" id="ledger" aria-label="Open a JSONL ledger"><a href="assets/mock.jsonl" download>Download example ↓</a></div>
+<div class="filebar"><button type="button" id="show-fixture">View example</button><input type="file" accept=".jsonl" id="ledger" aria-label="Open a JSONL ledger"><a href="assets/mock.jsonl" download>Download example ↓</a></div>
 <p id="summary" class="fine" role="status"></p>
 <div class="scroll"><table id="compare" hidden><thead><tr><th>Configuration</th><th>Trials</th><th>Errors</th><th>Verified</th><th>Rate</th><th>Correct abstentions</th><th>P95 (s)</th></tr></thead><tbody></tbody></table></div>
+<div class="reading"><div><h3>Verified rate</h3><p>One verified answer out of two answerable attempts gives the sample a 50% rate. The failed request stays in the denominator.</p></div>
+<div><h3>Correct abstentions</h3><p>The third sample lacks the target. Saying “unknown” is correct here, but it earns no additional verified answer.</p></div>
+<div><h3>P95 wall time</h3><p>Sort all three durations and take the nearest rank for the 95th percentile. In the sample that means the slowest attempt, three seconds.</p></div></div>
 </div></div></section>
-<section class="wrap block" id="method"><small>05 / STUDY PROTOCOL</small>
+<section class="wrap block" id="method"><small>06 / STUDY PROTOCOL</small>
 <h2>One GPU. Thirty configurations.</h2>
 <p>A 96 GB device lets us study how the model weights, cache and working buffers compete for memory. We will record what fits, which layers move to the CPU and how those choices affect citation accuracy and cost.</p>
 <div class="steps">
@@ -102,6 +130,46 @@
 </div>
 <div class="buttons"><a class="primary" href="https://github.com/cwRising/Qwen4-ContextLab#quickstart">Run locally &nbsp; ↗</a><a class="secondary" href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/guides/budget.md">Budget notes &nbsp; ↗</a><a class="secondary" href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/research/protocol.pdf">Research brief &nbsp; ↗</a></div>
 </section>
+<section id="builder" aria-labelledby="builder-title">
+<div class="wrap block">
+<small>07 / EXPERIMENT BUILDER</small>
+<h2 id="builder-title">Pick a configuration.</h2>
+<p>Choose the weights, window and memory settings to generate a command for one of the 30 planned configurations. The preview runs entirely in your browser.</p>
+<div class="builder-grid">
+<div class="settings">
+<div class="config-pair">
+<label>Weight format<select id="weight"></select></label>
+<label>Window size<select id="window-size"></select></label>
+</div>
+<fieldset><legend>Memory settings</legend>
+<label><input type="radio" name="mode" value="auto" checked><span>Automatic placement<em>Let the engine choose GPU layers.</em></span></label>
+<label><input type="radio" name="mode" value="host8"><span>CPU expert offload<em>Keep expert weights for the first eight layers on the CPU.</em></span></label>
+<label><input type="radio" name="mode" value="kv8"><span>8-bit KV cache<em>Request Flash Attention and Q8_0 keys and values.</em></span></label>
+</fieldset></div>
+<div class="terminal">
+<div class="bar"><small>LOCAL COMMAND</small><button id="copy" type="button">Copy</button></div>
+<pre><code id="command"></code></pre>
+<div class="explain" aria-live="polite">
+<small>SERVER FLAGS</small><code id="flags"></code>
+<div class="terminal-stats"><div><small>TRIALS PER CONFIG</small><b id="per-cell"></b></div><div><small>PLANNED GPU TIME</small><b id="cell-time"></b></div></div>
+<p id="memory-note"></p>
+</div>
+</div></div>
+<div class="outside"><p>From the repository root, run the copied command to print the server invocation. Review it before starting the server. No GPU is rented by this page.</p>
+<a class="secondary" href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/guides/runbook.md">Pilot runbook ↗</a></div>
+</div></section>
+<section class="wrap block questions" id="faq" aria-labelledby="faq-title">
+<div><small>08 / RESEARCH NOTES</small><h2 id="faq-title">Before you run</h2>
+<p>What the pilot can tell us, and how to check the results.</p>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/research/data-card.md">Read the data card ↗</a></div>
+<div class="answers">
+<details open><summary>Why use a single 96 GB GPU?</summary><p>Keeping the device fixed helps us isolate how memory settings affect retrieval. The weights, attention cache and working buffers share that memory. We will record actual placement and report any configuration that fails to start.</p></details>
+<details><summary>How much of the study is the pilot?</summary><p>The pilot uses 10 examples in each of 12 configurations at 8K and 32K. Its 120 requests are included in the full 14,400. We will use the observed timing to decide how many longer runs fit the 750-hour ceiling.</p></details>
+<details><summary>Can I reproduce a particular mistake?</summary><p>Yes, if you have a completed prompt record. Use the replay command with its trial ID. The tool regenerates the exact input from its seed and record count, then compares the SHA-256 hash before writing it.</p><a href="https://github.com/cwRising/Qwen4-ContextLab#audit-trail">See the replay command ↗</a></details>
+<details><summary>What would count as a useful result?</summary><p>A lower cost per verified answer is useful only alongside quality and failure rates. For example, a configuration that saves time but loses sources in the middle needs to be flagged. We will compare the same prompts across settings and publish missing or failed runs.</p></details>
+<details><summary>Does this establish million-token performance?</summary><p>No. This study tests single-record lookup up to 256K. Evaluating longer contexts and real research papers will require additional measurements, rights-cleared documents and independently checked citations.</p></details>
+</div></section>
 </main><footer><div class="wrap"><a class="brand" href="#"><img src="assets/logo.png" alt="">Qwen4 <b>ContextLab</b></a><p>Independent project by <a href="https://github.com/cwRising">cwRising</a>. Unaffiliated with the Qwen team.</p><a href="#">Back to top ↑</a></div></footer>
 <script src="js/plan.js"></script><script src="js/compute.js"></script><script src="js/atlas.js"></script><script src="js/metrics.js"></script><script src="js/lab.js"></script><script src="js/ledger.js"></script>
+<script src="js/study.js"></script>
 </body></html>

@@ -30,6 +30,8 @@ ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matc
 
 [![Qwen4 ContextLab interactive test and hardware plan](assets/site.png)](https://cwrising.github.io/Qwen4-ContextLab/)
 
+**Explore the study** &nbsp; [Quickstart](#quickstart) · [Evidence position](#where-the-evidence-sits) · [Memory settings](#three-memory-strategies) · [Reading a run](#how-to-read-a-run) · [Roadmap](#roadmap)
+
 ## Study 02 · Single-GPU evaluation
 
 **Requested compute — 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB), 750 GPU-hours total.**
@@ -67,6 +69,45 @@ Try swapping `S000001` for `S000002`. The answer stays correct, but the verified
 | Inspect a run locally | [Browser viewer](https://cwrising.github.io/Qwen4-ContextLab/#viewer) · [SQL and paired analysis](guides/analysis.md) |
 | Reproduce an anomaly | [Native audit tools](guides/utilities.md) · [Measurement template](research/report-template.md) |
 
+## Where the evidence sits
+
+Imagine comparing a sensor reading across months of field notes. A search for the station ID turns up two possible sources. One has the exact identifier. The other adds a single letter at the end. A fluent answer can cite either one, but only the exact match lets another researcher verify the measurement.
+
+[![A 21-record example with the exact source highlighted in teal and the near match in purple](assets/depth.png)](https://cwrising.github.io/Qwen4-ContextLab/#depth)
+
+[Explore the eight sample documents](https://cwrising.github.io/Qwen4-ContextLab/#depth). Select English or Chinese, choose a position and inspect the highlighted records. Green marks the exact source. Purple marks the almost-identical station. In a missing-source example the purple record is still there, tempting the model to guess.
+
+### Reproduce the middle example
+
+The site uses the same deterministic generator as the benchmark. To inspect the two neighboring entries shown above, run this from the repository root.
+
+```bash
+python3 - <<'PYTHON'
+from contextlab.corpus import build
+
+case = build(seed=2, count=21)
+records = case.prompt.splitlines()[1:-1]
+print(*records[10:12], sep=chr(10))
+print(case.answer, case.citation)
+PYTHON
+```
+
+The expected reply for this short example is `995310` with source `S000011`. The benchmark fits a different record count to each token window, so the same seed can produce a different answer and source at a different length. Compare prompt hashes before treating two responses as a pair.
+
+### Case mix
+
+Each full configuration runs the same 480 seeds. The 21-record illustrations above are separate from the planned GPU trials.
+
+| Target in the record sequence | English | Chinese | Total per configuration |
+|---|---:|---:|---:|
+| Near the start (10%) | 64 | 64 | 128 |
+| Near the middle (50%) | 64 | 64 | 128 |
+| Near the end (90%) | 64 | 64 | 128 |
+| Target missing | 48 | 48 | 96 |
+| **All cases** | **240** | **240** | **480** |
+
+A position is a fraction of the record sequence. English and Chinese entries can occupy different numbers of tokens. For a position analysis, report both the nominal depth and the actual input length.
+
 ## One controlled sweep
 
 | Dimension | Planned values | Why vary it? |
@@ -80,18 +121,50 @@ Try swapping `S000001` for `S000002`. The answer stays correct, but the verified
 
 The [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) describes the upstream model. We target the [ggml-org GGUF conversions](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) through [llama.cpp](https://github.com/ggml-org/llama.cpp). A supported context length does not guarantee that the weights, cache and scratch buffers fit a particular card.
 
+## Three memory strategies
+
+[![Interactive configuration builder showing the weight format, window size, server flags and time estimate](assets/builder.png)](https://cwrising.github.io/Qwen4-ContextLab/#builder)
+
+The [experiment builder](https://cwrising.github.io/Qwen4-ContextLab/#builder) generates a CLI command for any of the 30 planned configurations. The time shown covers the 480 matched trials in that configuration. It excludes the shared setup and recovery allowance.
+
+| Profile | What changes | What to inspect |
+|---|---|---|
+| `auto` | The server chooses how many layers to put on the GPU. | Save startup logs. Available memory can affect the chosen layer split. |
+| `host8` | The first eight layers keep their mixture-of-experts weights on the CPU. | Check whether the shift frees device memory and what it costs in latency. |
+| `kv8` | The server requests Flash Attention and 8-bit key and value caches. | Verify that both caches and the requested attention backend are active. |
+
+### A comparison worth making
+
+Hold the weights at Q4_K_M and the window at 32K. Generate two commands for the same workload.
+
+```bash
+python3 -m contextlab launch Q4_K_M-32768-auto
+python3 -m contextlab launch Q4_K_M-32768-kv8
+```
+
+These commands print the server invocations. Run one server at a time. After collecting matching trials in the same ledger, compare the two profiles with the [paired analysis](guides/analysis.md).
+
+```bash
+python3 analysis/paired.py runs/results.jsonl Q4_K_M-32768-auto Q4_K_M-32768-kv8
+```
+
+A difference between the two profiles could arise from the cache format, the attention backend or a change in layer placement. Inspect the logs before attributing it to any one setting.
+
 ## Run one hardware trial
 
 Use a CUDA build of `llama-server` that supports the model and the chosen cache profile. Review the command printed by `launch` before executing it in a separate terminal. The server may download multiple large shards. Pin model files, record their hashes and use `--model /path/to/first-shard.gguf` for a controlled run.
 
 ```bash
-python3 -m contextlab preflight\npython3 -m contextlab launch Q2_K-8192-auto
+python3 -m contextlab preflight
+python3 -m contextlab launch Q2_K-8192-auto
 # Once the matching server is running locally
 python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 1
 python3 -m contextlab report runs/results.jsonl --rate 1.50
 ```
 
-Run `preflight` on the inference host. It checks the GPU model, device count and reported memory using `nvidia-smi`. The example rate is illustrative. Replace it with the actual billed rate.\n\nRun a single server slot. Restart the server with the matching flags when changing cells. The CLI defaults to one request and records each attempt before proceeding. Resume by using the same output path and tag. A different model build or tokenizer needs a new ledger.
+Run `preflight` on the inference host. It checks the GPU model, device count and reported memory using `nvidia-smi`. The example rate is illustrative. Replace it with the actual billed rate.
+
+Run a single server slot. Restart the server with the matching flags when changing cells. The CLI defaults to one request and records each attempt before proceeding. Resume by using the same output path and tag. A different model build or tokenizer needs a new ledger.
 
 ## What earns credit?
 
@@ -114,6 +187,30 @@ $$
 - A correct abstention is reported separately. It cannot lower the unit cost by padding the denominator.
 - Invalid JSON, timeouts and failed trials still consume time. Zero verified answers produce `null`.
 - For an allocation-level estimate, pass `--extra-seconds` to include setup and idle time omitted from the sequential request ledger.
+
+## How to read a run
+
+The [results viewer](https://cwrising.github.io/Qwen4-ContextLab/#viewer) includes a three-row example you can inspect without a GPU. Choose **View example** or reproduce it with the CLI.
+
+```bash
+python3 -m contextlab report examples/mock.jsonl --rate 1.50
+python3 analysis/load.py by_cell < examples/mock.jsonl
+```
+
+| Synthetic attempt | Time | Interpretation |
+|---|---:|---|
+| Exact answer and citation | 1 s | One verified answer |
+| Request error | 2 s | One missed answerable case |
+| Correct abstention | 3 s | One missing target handled correctly |
+
+The fixture has **one verified answer out of two answerable cases**. Its verified rate is 50%. All three requests consume time, so the cost at the illustrative rate is 6 ÷ 3,600 × $1.50 = **$0.0025 per verified answer**. These are parser test values. They do not estimate Qwen4 performance.
+
+### Before publishing a result
+
+- **Check coverage.** Compare planned and completed seed counts. List any configuration that failed to load and the time spent trying it.
+- **Check the evidence.** Break down verified rates by language and target depth. A single average can conceal consistent misses near the middle.
+- **Check the cost.** Reconcile request durations with actual allocation time. Include warm-up, idle time, retries and failed starts once each.
+- **Check reproducibility.** Publish the engine revision, model hashes, actual device placement and sanitized startup logs alongside the [measurement report](research/report-template.md).
 
 ## Audit trail
 
@@ -150,10 +247,19 @@ The optional CUDA tool checks byte-search parity against a C reference. It does 
 ## Roadmap
 
 - [x] Deterministic bilingual generator, missing-source controls and strict grading
-- [x] Local HTTP harness, unit tests, cost model and browser viewer\n- [x] Device preflight and window-by-window GPU-hour estimates
+- [x] Local HTTP harness, unit tests, cost model and browser viewer
+- [x] Device preflight and window-by-window GPU-hour estimates
 - [ ] Publish a 120-request hardware pilot with full inference settings and allocation time
 - [ ] Measure feasible windows through 256K and report failed starts
 - [ ] Evaluate licensed scientific documents before exploring 512K and 1M
+
+## Questions the pilot should answer
+
+**Can the longest input fit?** Start by checking server startup, prompt usage and memory telemetry. A server that starts successfully can still truncate a long input. Preserve the failure and its cost if a prompt does not fit.
+
+**How does the pilot change the budget?** The 120 pilot requests belong to the same 14,400-request manifest. With an unchanged build and ledger, the runner skips their existing IDs when expanding the study. If the observed time exceeds the estimate, reduce matched repetitions and publish the smaller sample size.
+
+**Will this transfer to scientific literature?** This task isolates exact lookup. Real papers require additional tests for citations across sections, ambiguous wording and evidence spread across multiple documents. The [data card](research/data-card.md) documents the current limits.
 
 ## Reproducibility and acknowledgments
 
@@ -162,6 +268,5 @@ The [study manifest](plans/rtx-pro-6000.json) drives the CLI and [interactive ti
 OpenScholar-1M is the longer-term research direction. This study covers synthetic, single-record retrieval up to 256K. Scientific documents and million-token tests require separate validation.
 
 Maintained by [cwRising](https://github.com/cwRising). This is independent research, unaffiliated with the Qwen team. If Lium awards compute, we will credit Lium here and in all supported result releases. Code is distributed under [MIT](LICENSE). Upstream weights and tools retain their own licenses.
-
 
 See [contribution guidelines](CONTRIBUTING.md), [security guidance](SECURITY.md) and [citation metadata](CITATION.cff).
