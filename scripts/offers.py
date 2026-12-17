@@ -1,8 +1,8 @@
 """Read-only single-GPU shortlist. No key or rental request."""
 
 import json
-from urllib.request import urlopen
 from datetime import datetime, timezone
+from urllib.request import urlopen
 
 
 def shortlist(data):

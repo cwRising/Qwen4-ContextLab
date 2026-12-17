@@ -1,6 +1,7 @@
 """Keep refusal quality separate from citation utility."""
 
-import json, math
+import json
+import math
 from collections import defaultdict
 
 

@@ -1,7 +1,7 @@
 """Generate micro-abstracts with unique locators, counterfactuals and nulls."""
 
 import random
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from hashlib import blake2s
 
 

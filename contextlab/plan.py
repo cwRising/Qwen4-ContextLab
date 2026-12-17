@@ -1,8 +1,8 @@
 """Matched cells share the exact same task seed across execution profiles."""
 
+import json
 from itertools import product
 from pathlib import Path
-import json
 
 
 def read(path):

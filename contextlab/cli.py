@@ -1,10 +1,13 @@
-import argparse, json, shlex
+import argparse
+import json
+import shlex
 from pathlib import Path
-from .plan import cells, read, summary
+
 from .corpus import build
+from .plan import cells, read, summary
 from .runner import load, run
-from .server import Server
 from .scoring import grade, report
+from .server import Server
 
 
 def main():

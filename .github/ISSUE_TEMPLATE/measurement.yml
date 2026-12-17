@@ -1,0 +1,24 @@
+name: Measurement report
+description: Submit a reproducible result or infeasible configuration
+title: "[measurement] "
+body:
+  - type: input
+    id: cell
+    attributes:
+      label: Cell ID and seed range
+      placeholder: Q2_K-8192-auto, seeds 0–9
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: GPU, host RAM, CPU, software versions and model hashes
+    validations:
+      required: true
+  - type: textarea
+    id: record
+    attributes:
+      label: Sanitized commands, logs and measured outcomes
+      description: Include failures, server flags and elapsed time. Remove credentials and host identifiers.
+    validations:
+      required: true

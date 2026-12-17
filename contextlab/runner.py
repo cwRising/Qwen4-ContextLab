@@ -2,9 +2,10 @@ import hashlib
 import json
 import time
 from pathlib import Path
+
 from .corpus import fit
-from .scoring import grade
 from .plan import jobs
+from .scoring import grade
 
 
 def trial(job, server):
