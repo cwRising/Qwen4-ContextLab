@@ -1,6 +1,6 @@
 # Measuring the 128K and 256K pilot
 
-[Offline estimates for all 30 settings](estimates/report.md) · [CSV](estimates/configurations.csv) · [Study budget](budget.md)
+[18-request budget and timing scenarios](estimates/focus.md) · [Offline estimates for all 30 settings](estimates/report.md) · [CSV](estimates/configurations.csv) · [Study budget](budget.md)
 
 ## Run on Linux
 

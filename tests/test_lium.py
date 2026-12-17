@@ -46,6 +46,21 @@ class Pilot(unittest.TestCase):
             self.assertEqual((self.root/name).read_bytes(),
                              (Path("guides/estimates")/name).read_bytes())
 
+    def test_focus_scenarios_never_create_observations(self):
+        lium.focus_budget(self.plan, self.model, self.root)
+        self.assertEqual({p.name for p in self.root.iterdir()}, {"focus.md", "focus-estimates.csv"})
+        for p in self.root.iterdir():
+            self.assertEqual(p.read_bytes(), (Path("guides/estimates") / p.name).read_bytes())
+        with (self.root / "focus-estimates.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual({r["basis"] for r in rows}, {"estimate_only"})
+        self.assertEqual({r["cell"]: int(r["planned_attempts"]) for r in rows},
+                         dict(schedule(self.plan, "focus")))
+        self.assertEqual(sum(int(r["budget_s"]) for r in rows), 6210)
+        for r in rows:
+            self.assertAlmostEqual(float(r["estimated_group_s_at_5000_effective_input_tps"]),
+                                   3 * int(r["assumed_prompt_tokens"]) / 5000)
+
     def test_packed_storage(self):
         w = self.model["weights"]["Q4_K_M"]
         auto = memory(w, 262144, "auto")

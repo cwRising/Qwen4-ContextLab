@@ -21,6 +21,7 @@ from .hardware import preflight
 from .plan import cells, jobs, read
 from .runner import load, trial
 from .server import Server
+from .scenarios import focus_budget
 
 
 PLAN = Path("plans/rtx-pro-6000.json")
@@ -308,6 +309,8 @@ def main():
             if any((args.out / f).exists() for f in ("session.json", "results.jsonl", "launches.jsonl")):
                 raise ValueError("Use a separate folder for estimates")
             publish(args.out, plan, model)
+            focus_budget(plan, model, args.out)
+            print(args.out / "focus.md")
             print(args.out / "report.md")
         elif args.action == "report":
             report(args.folder)

@@ -36,7 +36,7 @@ ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matc
 
 **Target hardware — 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB).**
 
-[30 configuration estimates](guides/estimates/report.md) · [CSV](guides/estimates/configurations.csv) · [Automated pilot guide](guides/lium.md)
+[18-request budget and timing scenarios](guides/estimates/focus.md) · [30 configuration estimates](guides/estimates/report.md) · [CSV](guides/estimates/configurations.csv) · [Automated pilot guide](guides/lium.md)
 
 The shorter pilot tests 128K and 256K across six settings. At the original planning rates, 18 attempts take 1.725 GPU-hours before setup. The script reports actual timings separately and flags memory failures. No target-GPU results have been published yet.
 

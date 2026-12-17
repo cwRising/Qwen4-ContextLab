@@ -1,0 +1,7 @@
+basis,target_gpu,cell,context_capacity,assumed_prompt_tokens,planned_attempts,assumed_s_per_attempt,budget_s,estimated_weights_kv_ple_cpu_gib,estimated_weights_kv_ple_gpu_gib,estimated_group_s_at_1000_effective_input_tps,estimated_group_s_at_5000_effective_input_tps,estimated_group_s_at_10000_effective_input_tps
+estimate_only,NVIDIA RTX PRO 6000 Blackwell Server Edition,Q2_K-131072-auto,131072,126484,3,240,720,17.721923,28.451,379.452,75.8904,37.9452
+estimate_only,NVIDIA RTX PRO 6000 Blackwell Server Edition,Q2_K-262144-auto,262144,252969,3,450,1350,20.221923,30.951,758.907,151.7814,75.8907
+estimate_only,NVIDIA RTX PRO 6000 Blackwell Server Edition,Q4_K_M-131072-auto,131072,126484,3,240,720,22.409423,33.1385,379.452,75.8904,37.9452
+estimate_only,NVIDIA RTX PRO 6000 Blackwell Server Edition,Q4_K_M-131072-kv8,131072,126484,3,240,720,21.237548,31.966625,379.452,75.8904,37.9452
+estimate_only,NVIDIA RTX PRO 6000 Blackwell Server Edition,Q4_K_M-262144-auto,262144,252969,3,450,1350,24.909423,35.6385,758.907,151.7814,75.8907
+estimate_only,NVIDIA RTX PRO 6000 Blackwell Server Edition,Q4_K_M-262144-kv8,262144,252969,3,450,1350,22.565673,33.29475,758.907,151.7814,75.8907
