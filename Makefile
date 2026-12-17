@@ -24,3 +24,7 @@ test:
 check: test native tools
 clean:
 	rm -rf build
+
+.PHONY: rmsnorm
+rmsnorm: | build
+	nvcc -std=c++17 -O3 -arch=$(ARCH) native/rmsnorm.cu $(LDFLAGS) -o build/rmsnorm

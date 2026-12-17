@@ -30,7 +30,7 @@ ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matc
 
 [![Qwen4 ContextLab interactive test and hardware plan](assets/site.png)](https://cwrising.github.io/Qwen4-ContextLab/)
 
-**Explore the study** &nbsp; [Quickstart](#quickstart) · [Evidence position](#where-the-evidence-sits) · [Memory settings](#three-memory-strategies) · [Reading a run](#how-to-read-a-run) · [Roadmap](#roadmap)
+**Explore the study** &nbsp; [Quickstart](#quickstart) · [Evidence position](#where-the-evidence-sits) · [Memory settings](#three-memory-strategies) · [Reading a run](#how-to-read-a-run) · [Training and systems](#training-and-systems-experiments) · [Roadmap](#roadmap)
 
 ## Study 02 · Single-GPU evaluation
 
@@ -43,6 +43,20 @@ The **128K and 256K** windows account for 552 planned hours. These runs test whe
 [![Planned GPU-hours by context window. Matched trials use 720 hours, setup uses 10 hours and contingency has 20 hours.](assets/compute.png)](https://cwrising.github.io/Qwen4-ContextLab/#compute)
 
 > **Pre-pilot.** The 120-request pilot is part of the 14,400 planned requests. Timing allowances are estimates. The site uses illustrative data. Hardware measurements and funding are pending. See the [budget calculations and stop rules](guides/budget.md).
+
+## Training and systems experiments
+
+[Explore the five modules](https://cwrising.github.io/Qwen4-ContextLab/#experiments) · [Installation and commands](experiments/README.md)
+
+| Research question | Implementation | What it produces |
+|---|---|---|
+| Can a small adapter learn to cite the correct station? | [QLoRA](experiments/qlora.py) | NF4 training entry point, adapter and held-out answer loss |
+| Can we train on longer records without dropping the answer? | [Long-context SFT](experiments/sft.py) | Bilingual chat data with disjoint seeds and strict token limits |
+| How does the attention backend affect latency? | [Flash Attention](experiments/attention.py) | Forced SDPA comparison, error check and peak allocation |
+| Does a vectorized reduction improve RMSNorm? | [CUDA kernels](native/rmsnorm.cu) | Scalar and warp implementations with CPU reference checks |
+| Which experts should remain resident? | [Expert residency](experiments/residency.py) | Router traces and per-layer LRU versus frequency replay |
+
+The training path uses original model weights. The inference study uses GGUF. These separate experiments leave the 750 GPU-hour request unchanged. CPU integration checks used a tiny random model. The full training and GPU performance questions are open.
 
 ## Quickstart
 

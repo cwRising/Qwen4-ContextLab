@@ -121,3 +121,15 @@ details[open] summary{color:var(--blue);padding-bottom:12px}
   .terminal-stats{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){#pages button{transition:none}}
+#experiments{background:var(--ice)}
+.exp-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.exp-links a{display:flex;flex-direction:column;padding:28px;background:white;border:1px solid var(--stroke);border-radius:15px}
+.exp-links a:hover,.exp-links a:focus-visible{border-color:var(--blue);box-shadow:0 8px 24px #183b7710}
+.exp-links h3{margin:19px 0 12px}
+.exp-links p{font-size:16px;margin-bottom:24px}
+.exp-links b{margin-top:auto;font-size:14px;color:var(--blue)}
+.exp-links a:last-child{background:#122244;color:white}
+.exp-links a:last-child p{color:#dce9ff}
+.exp-links a:last-child :is(b,small){color:#72e5db}
+@media(max-width:960px){.exp-links{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.exp-links{grid-template-columns:1fr}.exp-links a{padding:23px}}

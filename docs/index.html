@@ -13,7 +13,7 @@
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#"><img src="assets/logo.png" alt="">Qwen4 <b>ContextLab</b></a>
-<div class="navlinks" id="section-links"><a href="#compute">Compute plan</a><a href="#cloud">Cloud guides</a><a href="#evidence">Evidence test</a><a href="#cost">Cost model</a><a href="#viewer">Results</a><a href="#builder">Setup</a><a href="#faq">FAQ</a></div>
+<div class="navlinks" id="section-links"><a href="#compute">Compute plan</a><a href="#cloud">Cloud guides</a><a href="#evidence">Evidence test</a><a href="#cost">Cost model</a><a href="#viewer">Results</a><a href="#experiments">Research</a><a href="#faq">FAQ</a></div>
 <a class="code" href="https://github.com/cwRising/Qwen4-ContextLab"><svg aria-hidden="true" width="19" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.6 11.6 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg> GitHub ↗</a>
 <button id="menu-toggle" aria-expanded="false" aria-controls="section-links" aria-label="Page sections"><svg width="19" height="18" aria-hidden="true" viewBox="0 0 20 18"><path d="M1 3H19 M1 9H19 M1 15H19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 </nav></header>
@@ -22,7 +22,7 @@
 <div class="copy"><small><i></i> STUDY 02 &nbsp; / &nbsp; PRE-PILOT</small>
 <h1>How far can<br><span>Qwen4</span> read?</h1>
 <p>A correct number can hide a wrong citation. We test whether Qwen4 can find both the answer and its source in up to 256K tokens.</p>
-<div class="buttons"><a class="primary" href="#evidence">Try the test &nbsp; ↓</a><a class="secondary" href="#compute">Compute plan &nbsp; ↓</a></div>
+<div class="buttons"><a class="primary" href="#evidence">Try the test &nbsp; ↓</a><a class="secondary" href="#compute">Compute plan &nbsp; ↓</a><a class="secondary" href="#experiments">Research &nbsp; ↓</a></div>
 </div>
 <figure><canvas id="atlas" width="1300" height="1040" aria-label="Illustration of one matching source among many pages"></canvas><figcaption>FIG. 01 &nbsp; / &nbsp; EVIDENCE LOCALIZATION</figcaption></figure>
 </div></section>
@@ -158,8 +158,20 @@
 <div class="outside"><p>From the repository root, run the copied command to print the server invocation. Review it before starting the server. No GPU is rented by this page.</p>
 <a class="secondary" href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/guides/runbook.md">Pilot runbook ↗</a></div>
 </div></section>
+<section id="experiments" aria-labelledby="exp-title">
+<div class="wrap block"><small>08 / TRAINING &amp; SYSTEMS</small>
+<h2 id="exp-title">From training data to GPU kernels</h2>
+<p>Five experiments examine different parts of the same task. Their training and profiling runs are separate from the 750-hour inference plan.</p>
+<div class="exp-links">
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/experiments/sft.py"><small>01 / DATA</small><h3>Long-context SFT</h3><p>Check bilingual inputs before training. The longer sample set spans 24,425 to 26,501 tokens with the compatibility tokenizer.</p><b>Inspect the generator ↗</b></a>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/experiments/qlora.py"><small>02 / ADAPTERS</small><h3>QLoRA</h3><p>Freeze the base model and train query and value adapters. Compare the loss on held-out answers before and after training.</p><b>Read the training loop ↗</b></a>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/experiments/attention.py"><small>03 / ATTENTION</small><h3>Flash Attention</h3><p>Run two attention backends on identical inputs. Check numerical agreement before comparing latency and memory.</p><b>Review the benchmark ↗</b></a>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/native/rmsnorm.cu"><small>04 / CUDA</small><h3>RMSNorm kernels</h3><p>Compare scalar and vectorized reductions against a CPU reference. Measure each kernel independently.</p><b>Inspect the kernels ↗</b></a>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/experiments/residency.py"><small>05 / ROUTING</small><h3>MoE expert residency</h3><p>Replay router choices under two cache policies. Compare recent use with frequency-based placement at the same capacity.</p><b>Explore trace replay ↗</b></a>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/tree/main/experiments"><small>VALIDATION</small><h3>What has run?</h3><p>CPU checks include LoRA gradients on a tiny random model. The CUDA code compiled. Full model training and GPU timings are pending.</p><b>Setup and limitations ↗</b></a>
+</div></div></section>
 <section class="wrap block questions" id="faq" aria-labelledby="faq-title">
-<div><small>08 / RESEARCH NOTES</small><h2 id="faq-title">Before you run</h2>
+<div><small>09 / RESEARCH NOTES</small><h2 id="faq-title">Before you run</h2>
 <p>What the pilot can tell us, and how to check the results.</p>
 <a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/research/data-card.md">Read the data card ↗</a></div>
 <div class="answers">
