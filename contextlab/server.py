@@ -1,6 +1,7 @@
 """Local llama-server HTTP adapter. Do not send prompts to a public endpoint."""
 
 import json
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
@@ -15,8 +16,15 @@ class Server:
             data=json.dumps(body, ensure_ascii=False).encode(),
             headers={"Content-Type": "application/json"},
         )
-        with urlopen(request, timeout=self.timeout) as r:
-            return json.load(r)
+        try:
+            with urlopen(request, timeout=self.timeout) as r:
+                return json.load(r)
+        except HTTPError as exc:
+            with exc:
+                detail = exc.read(8192).lower()
+            if any(x in detail for x in (b"out of memory", b"cuda_error_out_of_memory", b"cudamalloc failed")):
+                raise ValueError("Server reported out of memory") from exc
+            raise
 
     def measure(self, text):
         return len(

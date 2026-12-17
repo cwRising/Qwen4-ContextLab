@@ -9,7 +9,7 @@ from statistics import mean
 from .plan import cells, jobs
 
 
-def export_timings(plan, rows, stream):
+def validate_pilot(plan, rows):
     digest = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
     groups = [(cell, q, n, mode, list(jobs(plan, cell, True)))
               for cell, q, n, mode in cells(plan, True)]
@@ -32,6 +32,11 @@ def export_timings(plan, rows, stream):
             raise ValueError("Invalid elapsed time")
         seen[key] = row
 
+    return groups, seen
+
+
+def export_timings(plan, rows, stream):
+    groups, seen = validate_pilot(plan, rows)
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(["window_tokens", "weights", "profile", "planned_attempts",
                      "attempted", "completed", "failed",

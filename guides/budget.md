@@ -1,8 +1,10 @@
-# Compute request · 10 GPU-hour pilot
+# Compute budget · 10 GPU-hour pilot ceiling
 
 **One NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB) for up to 10 GPU-hours.** The [pilot](pilot-benchmark.md) tests the two longest windows first after a smoke test. Together they represent 552 of the estimated 720 inference hours (76.7%). The original 750 GPU-hour ceiling includes the pilot. Further funding depends on the measured cost of the remaining work.
 
 [Interactive breakdown](https://cwrising.github.io/Qwen4-ContextLab/#compute) · [Machine-readable plan](../plans/rtx-pro-6000.json) · [One-page brief](../research/protocol.pdf)
+
+The [shorter six-configuration pilot](lium.md) needs an estimated 1.725 hours before setup. See [all 30 projections](estimates/report.md). Neither pilot has been measured on the target host yet.
 
 ## Why this GPU?
 

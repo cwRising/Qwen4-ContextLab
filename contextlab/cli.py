@@ -12,6 +12,15 @@ from .scoring import grade, report
 from .server import Server
 
 
+def launch_args(plan, q, n, mode, model=None, port=8080):
+    weights = ["-m", str(model)] if model else ["-hf", plan["model"] + ":" + q]
+    return [
+        "llama-server", *weights, "--alias", "contextlab", "-c", str(n),
+        "-np", "1", "--host", "127.0.0.1", "--port", str(port),
+        "--jinja", *plan["profiles"][mode],
+    ]
+
+
 def main():
     p = argparse.ArgumentParser(prog="contextlab")
     cmds = p.add_subparsers(dest="command", required=True)
@@ -99,27 +108,7 @@ def main():
                 p.error("Unknown cell. See plan --list.")
             q, n, mode = choices[a.cell]
             if a.command == "launch":
-                model = ["-m", a.model] if a.model else ["-hf", plan["model"] + ":" + q]
-                print(
-                    shlex.join(
-                        [
-                            "llama-server",
-                            *model,
-                            "--alias",
-                            "contextlab",
-                            "-c",
-                            str(n),
-                            "-np",
-                            "1",
-                            "--host",
-                            "127.0.0.1",
-                            "--port",
-                            "8080",
-                            "--jinja",
-                            *plan["profiles"][mode],
-                        ]
-                    )
-                )
+                print(shlex.join(launch_args(plan, q, n, mode, a.model)))
                 return
             result = dict(
                 written=run(

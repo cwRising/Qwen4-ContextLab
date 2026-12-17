@@ -22,7 +22,7 @@ The third arm is a joint intervention. It cannot isolate the independent effect 
 
 1. Pin and hash model shards. Confirm the chat template, supported CLI flags and JSON mode using one short prompt.
 2. Capture the environment. Exclude simultaneous tenants when possible and document resource sharing.
-3. Run the [10 GPU-hour pilot](pilot-benchmark.md) with up to 120 requests across all 30 configurations. Rotate cell order across blocks and record that order. A single script invocation runs just one cell.
+3. Run the [10 GPU-hour pilot](pilot-benchmark.md) with up to 120 requests across all 30 configurations. Rotate cell order across blocks and record that order. The manual client runs one cell per invocation. The [automated runner](lium.md) runs cells sequentially.
 4. If a server cannot start, record the attempted flags, stderr excerpt, peak memory if available and allocated seconds. Mark the configuration infeasible. Never substitute shorter prompts under the same label.
 5. Use the same model revisions throughout. Stop early when the cost projection exceeds the remaining allocation.
 

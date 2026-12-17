@@ -1,8 +1,10 @@
 # Qwen4-ContextLab | Pilot benchmark protocol
 
-**Status — proposed study, no hardware results yet.** Request up to 10 GPU-hours on one RTX PRO 6000 Blackwell Server Edition (96 GB). The first decision is whether Qwen4-35B-A3B can process full 128K and 256K prompts without truncation. The second is how much billed time to request for each feasible configuration.
+**Status — proposed study, no hardware results yet.** The full pilot allows up to 10 GPU-hours on one RTX PRO 6000 Blackwell Server Edition (96 GB). The first decision is whether Qwen4-35B-A3B can process full 128K and 256K prompts without truncation. The second is how much billed time to request for each feasible configuration.
 
 The 128K and 256K windows account for 552 of the original 720 estimated inference hours (76.7%). This pilot counts toward the 750-hour study ceiling. Any further request depends on measured timings.
+
+For a shorter session use the [automated 18-request pilot](lium.md). The [30-cell projection](estimates/report.md) separates estimates from observations.
 
 ## Coverage and cost assumptions
 
@@ -22,7 +24,7 @@ Allow up to four further hours for setup, loading, restarts, failed starts, vali
 ## Run order and stop rules
 
 1. Before rental, prepare pinned model shards, hashes, the CUDA-enabled llama.cpp build and the repository revision. Confirm the provider's release procedure. Set a provider-side termination deadline if available. Start the clock when billing starts. Stopping the client alone may leave the GPU allocated.
-2. Run one 8K smoke test, counted toward the pilot. Then test one case per 128K and 256K setting before repeats. Prioritize matched long-window repetitions, then fill shorter windows. For a smaller award, try both long windows on the same auto profile first.
+2. Run one 8K smoke test, counted toward the pilot. Then test one case per 128K and 256K setting before repeats. Prioritize matched long-window repetitions, then fill shorter windows. For a shorter rental, try both long windows on the same auto profile first.
 3. Check actual prompt tokens, truncation, device placement and cache settings in the logs. Record startup failures separately. On out-of-memory errors, preserve elapsed time and logs, stop that setting and move on. Any changed setting needs its own ID.
 4. Check remaining billed time before every launch and request. Reserve at least 15 minutes for shutdown and more if needed. Skip any run unlikely to finish within the remaining allowance. Release the instance and verify that billing stopped before the cap.
 

@@ -34,7 +34,19 @@ ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matc
 
 ## Study 02 · Single-GPU evaluation
 
-**Current request — up to 10 GPU-hours on 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB).**
+**Target hardware — 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB).**
+
+[30 configuration estimates](guides/estimates/report.md) · [CSV](guides/estimates/configurations.csv) · [Automated pilot guide](guides/lium.md)
+
+The shorter pilot tests 128K and 256K across six settings. At the original planning rates, 18 attempts take 1.725 GPU-hours before setup. The script reports actual timings separately and flags memory failures. No target-GPU results have been published yet.
+
+```bash
+python3 -m contextlab.lium estimate                  # offline, no GPU or downloads
+python3 -m contextlab.lium prepare                   # optional pre-stage, ~61 GB
+python3 -m contextlab.lium run --scope focus         # on a prepared GPU host
+```
+
+Release the rental separately. The script only stops its own local processes.
 
 The [pilot](guides/pilot-benchmark.md) targets four attempts per configuration across all five windows. We will probe 128K and 256K first after a short smoke test. The [timing table](guides/pilot-timings.csv) will report individual durations and failures. Any follow-up request depends on these measurements and counts the pilot toward the original 750 GPU-hour ceiling.
 
