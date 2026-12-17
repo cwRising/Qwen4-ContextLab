@@ -70,6 +70,9 @@ class Runner(unittest.TestCase):
         self.assertEqual(self.batch(10), 0)
         self.assertEqual(self.batch(1, False), 1)
         rows = load(self.path)
+        from contextlab.replay import reconstruct
+
+        self.assertTrue(reconstruct(rows, rows[0]["id"]).startswith(b"Use only"))
         self.assertEqual(len(rows), 11)
         self.assertTrue(all(r["status"] == "ok" for r in rows))
         self.assertEqual(sum(r["abstained"] for r in rows), 2)

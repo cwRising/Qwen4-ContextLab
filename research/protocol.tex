@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\title{Measuring the Cost of a Supported Answer\\on a Single Consumer GPU}
+\author{cwRising \quad / \quad Qwen4 ContextLab}
+\date{Study design, version 0.1}
+\begin{document}
+\maketitle
+\noindent
+We propose a controlled retrieval experiment over synthetic station logs.
+The target is the retest value of a named station and the exact identifier of
+its source. A near match differs by one suffix. One fifth of requests omit
+the station, testing whether a model can withhold an unsupported answer.
+
+\section*{Estimand}
+Let $a_i$ denote the presence of a target, $y_i$ its value and $s_i$ the
+source. Define $v_i=a_i\,\mathbf{1}[\hat y_i=y_i]\mathbf{1}[\hat s_i=s_i]$.
+Malformed or failed attempts receive $v_i=0$. For billed segments of length
+$h_j$ hours at price $p_j$ per hour we report
+\[
+ R=\frac{\sum_i v_i}{\sum_i a_i}, \qquad
+ C=\frac{\sum_j h_jp_j}{\sum_i v_i}.
+\]
+An empty denominator leaves that quantity undefined. Correct abstentions
+are reported separately. Costs include time lost to failed requests.
+
+\section*{Design}
+Cross two weight representations, five context windows and three placement
+or cache settings. Reuse 480 seeds per cell and require matching prompt
+hashes in a paired comparison. Start with 120 attempts on the two shortest
+windows. Stop before the 800 GPU-hour ceiling and report unreachable cells.
+
+\section*{Scope}
+This is a protocol without hardware results. Synthetic records isolate
+lookup and source selection. They cannot validate multi-document reasoning
+or establish a usable million-token context window.
+\end{document}

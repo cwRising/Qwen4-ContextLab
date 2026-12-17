@@ -1,0 +1,3 @@
+{"id":"mock/0","cell":"fixture","status":"ok","language":"en","depth":0.1,"answerable":true,"verified":true,"abstained":false,"elapsed_s":1}
+{"id":"mock/1","cell":"fixture","status":"error","language":"zh","depth":0.9,"answerable":true,"verified":false,"abstained":false,"elapsed_s":2}
+{"id":"mock/2","cell":"fixture","status":"ok","language":"en","depth":0.5,"answerable":false,"verified":false,"abstained":true,"elapsed_s":3}

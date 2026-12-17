@@ -75,3 +75,12 @@ small{font-size:10px}.panel,.steps{grid-template-columns:1fr}.block{padding:55px
 label{font-size:12px}footer .wrap{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#viewer{margin-top:70px;border-top:1px solid var(--stroke);padding-top:60px}
+.filebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.filebar a{font-weight:600;color:var(--blue);font-size:14px}
+#ledger{width:min(100%,360px);font-size:14px;font-weight:400;margin:0;padding:7px}
+#ledger::file-selector-button{border:0;background:var(--blue);color:white;padding:10px 12px;border-radius:6px;margin-right:10px;cursor:pointer}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--stroke);white-space:nowrap}
+@media(min-width:801px) and (max-width:950px){.navlinks{font-size:12px;gap:12px}.brand{font-size:17px}.brand img{width:32px}}

@@ -21,6 +21,7 @@ def trial(job, server):
         task, n = fit(job["seed"], job["window"], server.measure)
         row.update(
             input_tokens=n,
+            records=task.prompt.count("\n") - 1,
             language=task.language,
             depth=task.depth,
             expected=task.answer,

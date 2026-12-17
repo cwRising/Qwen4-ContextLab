@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .corpus import build
 from .plan import cells, read, summary
+from .replay import reconstruct
 from .runner import load, run
 from .scoring import grade, report
 from .server import Server
@@ -41,7 +42,15 @@ def main():
     r.add_argument("ledger", type=Path)
     r.add_argument("--rate", required=True, type=float)
     r.add_argument("--extra-seconds", default=0, type=float)
+    replay = cmds.add_parser("replay")
+    replay.add_argument("ledger", type=Path)
+    replay.add_argument("trial_id")
     a = p.parse_args()
+    if a.command == "replay":
+        import sys
+
+        sys.stdout.buffer.write(reconstruct(load(a.ledger), a.trial_id))
+        return
     if a.command == "demo":
         task = build(a.seed, 6)
         result = (
