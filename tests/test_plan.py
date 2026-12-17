@@ -14,10 +14,30 @@ class Matrix(unittest.TestCase):
 
     def test_budget(self):
         self.assertEqual(summary(self.p)["total_gpu_hours"], 750)
-        self.assertEqual(summary(self.p, True)["total_gpu_hours"], 2)
+        self.assertEqual(summary(self.p, True)["total_gpu_hours"], 10)
         self.p["samples"] += 1
         with self.assertRaises(ValueError):
             summary(self.p)
+
+    def test_long_window_pilot(self):
+        import csv
+
+        pilot = summary(self.p, True)
+        self.assertEqual(pilot["ceiling_hours"], 10)
+        self.assertEqual(pilot["planned_measurement_hours"], 6)
+        self.assertEqual(pilot["cells"], 30)
+        self.assertEqual([w["tokens"] for w in pilot["windows"][:2]], [131072, 262144])
+        self.assertEqual([w["requests"] for w in pilot["windows"]], [24] * 5)
+        with open("guides/pilot-timings.csv", newline="") as f:
+            rows = list(csv.DictReader(f))
+        expected = [(q, str(n), mode, "4") for _, q, n, mode in cells(self.p, True)]
+        self.assertCountEqual(
+            [(r["weights"], r["window_tokens"], r["profile"], r["planned_attempts"])
+             for r in rows], expected
+        )
+        self.p["pilot"]["setup_hours"] += 1
+        with self.assertRaises(ValueError):
+            summary(self.p, True)
 
     def test_subset(self):
         full, pilot = self.identifiers(False), self.identifiers(True)

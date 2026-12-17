@@ -34,7 +34,9 @@ ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matc
 
 ## Study 02 · Single-GPU evaluation
 
-**Requested compute — 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB), 750 GPU-hours total.**
+**Current request — up to 10 GPU-hours on 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB).**
+
+The [pilot](guides/pilot-benchmark.md) targets four attempts per configuration across all five windows. We will probe 128K and 256K first after a short smoke test. The [timing table](guides/pilot-timings.csv) will report individual durations and failures. Any follow-up request depends on these measurements and counts the pilot toward the original 750 GPU-hour ceiling.
 
 The goal is to help researchers choose a context window and memory strategy based on what a usable citation costs. As the input grows, model weights, the attention cache and temporary buffers compete for the same 96 GB. We will compare three memory configurations on one device and report both the quality of the evidence and the cost of retrieving it.
 
@@ -56,7 +58,7 @@ The **128K and 256K** windows account for 552 planned hours. These runs test whe
 | Does a vectorized reduction improve RMSNorm? | [CUDA kernels](native/rmsnorm.cu) | Scalar and warp implementations with CPU reference checks |
 | Which experts should remain resident? | [Expert residency](experiments/residency.py) | Router traces and per-layer LRU versus frequency replay |
 
-The training path uses original model weights. The inference study uses GGUF. These separate experiments leave the 750 GPU-hour request unchanged. CPU integration checks used a tiny random model. The full training and GPU performance questions are open.
+The training path uses original model weights. The inference study uses GGUF. Training and kernel experiments are outside the inference budget. CPU integration checks used a tiny random model. The full training and GPU performance questions are open.
 
 ## Quickstart
 

@@ -36,6 +36,9 @@ def main():
             )
             cmd.add_argument("--limit", type=int, default=1)
             cmd.add_argument("--seconds", type=int, default=1800)
+    timings = cmds.add_parser("pilot-timings", help="Export pilot durations as CSV")
+    timings.add_argument("ledger", type=Path)
+    timings.add_argument("--plan", default="plans/rtx-pro-6000.json")
     check = cmds.add_parser(
         "preflight", help="Check the target host without starting a model"
     )
@@ -51,6 +54,17 @@ def main():
     replay.add_argument("ledger", type=Path)
     replay.add_argument("trial_id")
     a = p.parse_args()
+    if a.command == "pilot-timings":
+        import sys
+        from .timings import export_timings
+
+        if not a.ledger.is_file():
+            p.error("No ledger found")
+        try:
+            export_timings(read(a.plan), load(a.ledger), sys.stdout)
+        except (ValueError, KeyError, TypeError) as exc:
+            p.error(str(exc))
+        return
     if a.command == "replay":
         import sys
 

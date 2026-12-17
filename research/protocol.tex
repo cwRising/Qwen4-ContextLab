@@ -23,7 +23,7 @@
 \vspace{4pt}
 \begingroup
 \setlength\fboxsep{9pt}
-\colorbox{ink}{\parbox{\dimexpr\linewidth-18pt}{\color{white}\textbf{1 $\times$ NVIDIA RTX PRO 6000 Blackwell Server Edition}\hfill 96 GB \qquad \textbf{750 GPU-hours}}}
+\colorbox{ink}{\parbox{\dimexpr\linewidth-18pt}{\color{white}\textbf{1 $\times$ NVIDIA RTX PRO 6000 Blackwell Server Edition}\hfill 96 GB \qquad \textbf{10 h pilot}}}
 \endgroup
 
 \sectionhead{01}{Research question}
@@ -41,7 +41,7 @@ each window. Record actual memory placement and preserve failures.
 Use English and Chinese station logs with a near-match identifier. Place the target at
 10\%, 50\% or 90\% of the sequence. Remove the target in 20\% of trials to test abstention.
 
-\sectionhead{03}{Time allocation}
+\sectionhead{03}{Full study estimates}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabularx}{\linewidth}{@{}lrrX@{}}
 \toprule
@@ -57,9 +57,9 @@ Use English and Chinese station logs with a near-match identifier. Place the tar
 \bottomrule
 \end{tabularx}
 
-The time allowances are estimates. Start with 120 requests at 8K and 32K inside the
-750 GPU-hour limit. Recalculate the forecast after each longer-window probe. Reduce
-matched blocks if necessary and mark infeasible configurations explicitly.
+The 10-hour pilot counts toward the 750 GPU-hour ceiling. Prioritize 128K and 256K.
+Plan four trials per configuration (120 total), with six hours for requests and four for
+overhead. Use measured times and failures to revise the remaining budget.
 
 \sectionhead{04}{Scoring and release}
 \textbf{Verified rate} equals the number of exact answer-and-source matches divided by all

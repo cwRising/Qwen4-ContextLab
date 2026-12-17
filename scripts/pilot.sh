@@ -4,5 +4,5 @@ set -euo pipefail
 python3 -m contextlab plan --pilot --list | while read -r cell; do
   printf '\n# %s\n' "$cell"
   python3 -m contextlab launch "$cell" --pilot
-  printf 'python3 -m contextlab run %s --pilot --limit 10 --tag pilot-v1\n' "$cell"
+  printf 'python3 -m contextlab run %s --pilot --limit 4 --tag pilot-v1\n' "$cell"
 done

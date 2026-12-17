@@ -17,7 +17,7 @@ See the [cloud deployment guides](cloud.md) for provider documentation and a sin
 
 Use a Linux host with adequate disk, CPU RAM and one NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB). Check the required host resources against your chosen shards before renting. The optional `python3 scripts/offers.py` queries the [public Lium feed](https://docs.lium.io/developers/public-nodes-feed). Verify availability, machine terms, CPU and actual rates independently.
 
-The [compute plan](budget.md) sets a 750 GPU-hour ceiling for the entire study. Use `python3 -m contextlab preflight` on the inference host before starting. This optional diagnostic uses `nvidia-smi` to verify a single visible device and the exact model. It flags device memory below 90% of nominal capacity to allow for memory reserved by the system. An unsuccessful check needs investigation before reporting any run under this hardware label.
+The [pilot](pilot-benchmark.md) has a 10 GPU-hour cap including shutdown. The [compute plan](budget.md) sets a 750 GPU-hour ceiling for the entire study. Use `python3 -m contextlab preflight` on the inference host before starting. This optional diagnostic uses `nvidia-smi` to verify a single visible device and the exact model. It flags device memory below 90% of nominal capacity to allow for memory reserved by the system. An unsuccessful check needs investigation before reporting any run under this hardware label.
 
 Build [llama.cpp](https://github.com/ggml-org/llama.cpp) with CUDA support and a revision supporting the Qwen4 MoE architecture. Make sure `llama-server` is on your PATH. Check `llama-server --help` for supported flags. Record a commit SHA, all model file hashes and the actual chat template. If a feature is unavailable, mark that cell unsupported.
 
@@ -35,11 +35,11 @@ python3 -m contextlab launch Q2_K-8192-auto \
   --model models/Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf
 ```
 
-Once ready, run one request. Compare the server log to the intended cell. The client trusts the cell name you provide. It cannot verify weights or placement from a completion response.
+Run the first command as a smoke test. Defer the remaining three cases until after probing 128K and 256K. Restart the matching server before resuming this cell. Compare the server log to the intended cell. The client trusts the cell name you provide. It cannot verify weights or placement from a completion response.
 
 ```bash
 python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 1
-python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 9
+python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 3
 python3 -m contextlab report runs/results.jsonl --rate 1.50
 ```
 

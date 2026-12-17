@@ -66,7 +66,8 @@ def summary(plan, pilot=False):
     setup = part["setup_hours"]
     reserve = 0 if pilot else plan["reserve_hours"]
     total = hours + setup + reserve
-    if min(setup, reserve) < 0 or total > plan["ceiling_hours"]:
+    ceiling = min(part.get("ceiling_hours", plan["ceiling_hours"]), plan["ceiling_hours"])
+    if min(setup, reserve) < 0 or total > ceiling:
         raise ValueError("Planning ceiling exceeded")
     return dict(
         gpu=plan["gpu"],
@@ -79,5 +80,5 @@ def summary(plan, pilot=False):
         setup_hours=setup,
         reserve_hours=reserve,
         total_gpu_hours=total,
-        ceiling_hours=plan["ceiling_hours"],
+        ceiling_hours=ceiling,
     )

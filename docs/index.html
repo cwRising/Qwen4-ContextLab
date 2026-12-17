@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qwen4 ContextLab · Citation accuracy at long context</title>
-<meta name="description" content="Explore the single-GPU Qwen4 citation study. One RTX PRO 6000 Blackwell Server Edition, 750 planned GPU-hours, and 14,400 trials from 8K to 256K.">
+<meta name="description" content="Explore the single-GPU Qwen4 citation study. One RTX PRO 6000 Blackwell Server Edition, a 10 GPU-hour pilot within a 750 GPU-hour ceiling, and 14,400 trials from 8K to 256K.">
 <meta property="og:title" content="Qwen4 ContextLab · How far can Qwen4 read?">
 <meta property="og:description" content="Test citations, inspect the study plan and trace the cost of a verified answer.">
 <meta property="og:image" content="https://raw.githubusercontent.com/cwRising/Qwen4-ContextLab/main/assets/site.png">
@@ -30,12 +30,12 @@
 <div><small>Target hardware</small><strong>1 × RTX PRO 6000</strong></div>
 <div><small>GPU memory</small><strong>96 GB</strong></div>
 <div><small>Planned trials</small><strong>14,400</strong></div>
-<div><small>Compute request</small><strong>750 GPU-hours</strong></div>
+<div><small>Pilot request</small><strong>10 GPU-hours</strong></div>
 </div></div>
 <section id="compute" class="night">
 <div class="wrap">
 <div class="compute-title"><div><small>01 / COMPUTE PLAN</small>
-<h2>Where the 750 hours go</h2></div><a class="manifest" href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/plans/rtx-pro-6000.json">Study manifest &nbsp; ↗</a></div>
+<h2>Full study estimates</h2></div><a class="manifest" href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/plans/rtx-pro-6000.json">Study manifest &nbsp; ↗</a></div>
 <p class="target">1 × NVIDIA RTX PRO 6000 Blackwell Server Edition &nbsp;·&nbsp; 96 GB GDDR7</p>
 <div class="allocation">
 <div class="distribution">
@@ -51,7 +51,7 @@
 </div>
 </div>
 <div class="allocation-key"><div><b>720 h</b> matched trials</div><div><b>10 h</b> setup</div><div><b>20 h</b> contingency</div><div class="sum"><b>750 h</b> total ceiling</div></div>
-<p class="fine">Planning estimates only. The 120-request pilot is included. Select a window to inspect the calculation.</p>
+<p class="fine">The 750 GPU-hour ceiling includes the <a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/guides/pilot-benchmark.md">10 GPU-hour pilot</a>. Timings are estimates. Select a window to inspect the calculation.</p>
 </div></section>
 <section id="cloud" aria-labelledby="cloud-heading">
 <div class="wrap">
@@ -176,7 +176,7 @@
 <a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/research/data-card.md">Read the data card ↗</a></div>
 <div class="answers">
 <details open><summary>Why use a single 96 GB GPU?</summary><p>Keeping the device fixed helps us isolate how memory settings affect retrieval. The weights, attention cache and working buffers share that memory. We will record actual placement and report any configuration that fails to start.</p></details>
-<details><summary>How much of the study is the pilot?</summary><p>The pilot uses 10 examples in each of 12 configurations at 8K and 32K. Its 120 requests are included in the full 14,400. We will use the observed timing to decide how many longer runs fit the 750-hour ceiling.</p></details>
+<details><summary>How much of the study is the pilot?</summary><p>The pilot targets four attempts per configuration across all 30 settings, including 128K and 256K. Its 120 requests count toward the full 14,400. We estimate six hours for requests and allow four for setup, checks and shutdown. Actual timings will determine any follow-up request.</p></details>
 <details><summary>Can I reproduce a particular mistake?</summary><p>Yes, if you have a completed prompt record. Use the replay command with its trial ID. The tool regenerates the exact input from its seed and record count, then compares the SHA-256 hash before writing it.</p><a href="https://github.com/cwRising/Qwen4-ContextLab#audit-trail">See the replay command ↗</a></details>
 <details><summary>What would count as a useful result?</summary><p>A lower cost per verified answer is useful only alongside quality and failure rates. For example, a configuration that saves time but loses sources in the middle needs to be flagged. We will compare the same prompts across settings and publish missing or failed runs.</p></details>
 <details><summary>Does this establish million-token performance?</summary><p>No. This study tests single-record lookup up to 256K. Evaluating longer contexts and real research papers will require additional measurements, rights-cleared documents and independently checked citations.</p></details>

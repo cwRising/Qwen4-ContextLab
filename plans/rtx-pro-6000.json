@@ -13,7 +13,13 @@
   },
   "samples": 160,
   "repeats": 3,
-  "pilot": {"windows": [8192, 32768], "samples": 10, "repeats": 1, "setup_hours": 0.5},
+  "pilot": {
+    "windows": [131072, 262144, 65536, 32768, 8192],
+    "samples": 4,
+    "repeats": 1,
+    "setup_hours": 4,
+    "ceiling_hours": 10
+  },
   "seconds_per_window": {
     "8192": 30,
     "32768": 60,

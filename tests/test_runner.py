@@ -66,16 +66,16 @@ class Runner(unittest.TestCase):
         )
 
     def test_end_to_end(self):
-        self.assertEqual(self.batch(10), 10)
+        self.assertEqual(self.batch(10), 4)
         self.assertEqual(self.batch(10), 0)
         self.assertEqual(self.batch(1, False), 1)
         rows = load(self.path)
         from contextlab.replay import reconstruct
 
         self.assertTrue(reconstruct(rows, rows[0]["id"]).startswith(b"Use only"))
-        self.assertEqual(len(rows), 11)
+        self.assertEqual(len(rows), 5)
         self.assertTrue(all(r["status"] == "ok" for r in rows))
-        self.assertEqual(sum(r["abstained"] for r in rows), 2)
+        self.assertEqual(sum(r["abstained"] for r in rows), 1)
         with self.assertRaises(ValueError):
             self.batch(1, tag="changed")
 

@@ -49,27 +49,45 @@ const allocation = {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
     "gpu_count": 1,
     "memory_gb": 96,
-    "cells": 12,
+    "cells": 30,
     "requests": 120,
     "windows": [
       {
-        "tokens": 8192,
-        "requests": 60,
-        "seconds_per_trial": 30,
-        "hours": 0.5
+        "tokens": 131072,
+        "requests": 24,
+        "seconds_per_trial": 240,
+        "hours": 1.6
+      },
+      {
+        "tokens": 262144,
+        "requests": 24,
+        "seconds_per_trial": 450,
+        "hours": 3.0
+      },
+      {
+        "tokens": 65536,
+        "requests": 24,
+        "seconds_per_trial": 120,
+        "hours": 0.8
       },
       {
         "tokens": 32768,
-        "requests": 60,
+        "requests": 24,
         "seconds_per_trial": 60,
-        "hours": 1.0
+        "hours": 0.4
+      },
+      {
+        "tokens": 8192,
+        "requests": 24,
+        "seconds_per_trial": 30,
+        "hours": 0.2
       }
     ],
-    "planned_measurement_hours": 1.5,
-    "setup_hours": 0.5,
+    "planned_measurement_hours": 6.0,
+    "setup_hours": 4,
     "reserve_hours": 0,
-    "total_gpu_hours": 2.0,
-    "ceiling_hours": 750
+    "total_gpu_hours": 10.0,
+    "ceiling_hours": 10
   },
   "weights": [
     "Q2_K",
