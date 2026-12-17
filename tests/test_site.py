@@ -64,3 +64,25 @@ class Site(unittest.TestCase):
                 window["hours"],
             )
             self.assertIn(row, Path("guides/budget.md").read_text())
+
+    def test_cloud_guides(self):
+        providers = {
+            "docs.aws.amazon.com",
+            "learn.microsoft.com",
+            "docs.vast.ai",
+            "docs.runpod.io",
+        }
+        page = Path("docs/index.html").read_text()
+        readme = Path("README.md").read_text()
+        guide = Path("guides/cloud.md").read_text()
+        links = Links()
+        links.feed(page)
+        official = [u for u in links.urls if urlparse(u).hostname in providers]
+        self.assertEqual({urlparse(u).hostname for u in official}, providers)
+        for url in official:
+            with self.subTest(url=url):
+                self.assertEqual(urlparse(url).scheme, "https")
+                self.assertIn(url, readme)
+                self.assertIn(url, guide)
+        for asset in Path("docs/assets/cloud").glob("*.svg"):
+            self.assertIn(str(asset), readme)

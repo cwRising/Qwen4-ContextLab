@@ -13,7 +13,7 @@
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#"><img src="assets/logo.png" alt="">Qwen4 <b>ContextLab</b></a>
-<div class="navlinks"><a href="#compute">Compute plan</a><a href="#evidence">Evidence test</a><a href="#cost">Cost model</a><a href="#viewer">Results</a><a href="#method">Protocol</a></div>
+<div class="navlinks"><a href="#compute">Compute plan</a><a href="#cloud">Cloud guides</a><a href="#evidence">Evidence test</a><a href="#cost">Cost model</a><a href="#viewer">Results</a><a href="#method">Protocol</a></div>
 <a class="code" href="https://github.com/cwRising/Qwen4-ContextLab"><svg aria-hidden="true" width="19" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.6 11.6 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg> GitHub ↗</a>
 </nav></header>
 <main>
@@ -52,6 +52,20 @@
 <div class="allocation-key"><div><b>720 h</b> matched trials</div><div><b>10 h</b> setup</div><div><b>20 h</b> contingency</div><div class="sum"><b>750 h</b> total ceiling</div></div>
 <p class="fine">Planning estimates only. The 120-request pilot is included. Select a window to inspect the calculation.</p>
 </div></section>
+<section id="cloud" aria-labelledby="cloud-heading">
+<div class="wrap">
+<div class="cloud-head"><h2 id="cloud-heading">Cloud deployment guides</h2>
+<a href="https://github.com/cwRising/Qwen4-ContextLab/blob/main/guides/cloud.md">Single-GPU checklist &nbsp; ↗</a></div>
+<p>Open a provider’s setup guide, then verify the GPU on your host before running the study.</p>
+<div class="providers">
+<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html"><span><img src="assets/cloud/aws.svg" alt="AWS" width="60" height="36"></span><span>Launch an EC2 instance</span></a>
+<a href="https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal"><span><img src="assets/cloud/azure.svg" alt="" width="31" height="31">Azure</span><span>Create a Linux VM</span></a>
+<a href="https://docs.vast.ai/guides/get-started/quickstart"><span><img src="assets/cloud/vast.svg" width="102" height="28" alt="Vast.ai"></span><span>Choose a GPU instance</span></a>
+<a href="https://docs.runpod.io/pods/manage-pods"><span><img src="assets/cloud/runpod.svg" alt="" width="34" height="34">Runpod</span><span>Deploy a Pod</span></a>
+</div>
+<p class="cloud-note">External documentation only. Hardware availability varies. No sponsorship is implied.</p>
+</div>
+</section>
 <section class="wrap block" id="evidence"><small>02 / INTERACTIVE SAMPLE</small>
 <h2>Can you cite the right record?</h2>
 <p>Look for a near match, a changed number or a missing source. These short examples run in your browser. No model is connected.</p>

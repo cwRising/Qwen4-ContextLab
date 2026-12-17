@@ -13,6 +13,8 @@ The $1.50 rate is an example. Use the observed rate for your own reports. The pi
 
 ## Hardware session
 
+See the [cloud deployment guides](cloud.md) for provider documentation and a single-device checklist.
+
 Use a Linux host with adequate disk, CPU RAM and one NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB). Check the required host resources against your chosen shards before renting. The optional `python3 scripts/offers.py` queries the [public Lium feed](https://docs.lium.io/developers/public-nodes-feed). Verify availability, machine terms, CPU and actual rates independently.
 
 The [compute plan](budget.md) sets a 750 GPU-hour ceiling for the entire study. Use `python3 -m contextlab preflight` on the inference host before starting. This optional diagnostic uses `nvidia-smi` to verify a single visible device and the exact model. It flags device memory below 90% of nominal capacity to allow for memory reserved by the system. An unsuccessful check needs investigation before reporting any run under this hardware label.

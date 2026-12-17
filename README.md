@@ -14,6 +14,20 @@ A model returns **427**. Two stations recorded that value. Only one matches the 
 
 ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matching identifiers, conflicting readings and deliberately missing evidence. Every attempt consumes time. Only an exact answer with the correct source earns credit.
 
+<div align="center">
+  <h3>Cloud deployment guides</h3>
+  <p>Open the provider’s official setup instructions.</p>
+  <table>
+    <tr>
+      <td align="center" width="165"><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/cloud/aws-dark.svg"><img src="docs/assets/cloud/aws.svg" height="36" alt="AWS"></picture><br>Amazon EC2 ↗</a></td>
+      <td align="center" width="165"><a href="https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal"><img src="docs/assets/cloud/azure.svg" height="36" alt="Microsoft Azure"><br>Azure VM ↗</a></td>
+      <td align="center" width="165"><a href="https://docs.vast.ai/guides/get-started/quickstart"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/cloud/vast-dark.svg"><img src="docs/assets/cloud/vast.svg" width="100" height="36" alt="Vast.ai"></picture><br>Vast.ai GPU ↗</a></td>
+      <td align="center" width="165"><a href="https://docs.runpod.io/pods/manage-pods"><img src="docs/assets/cloud/runpod.svg" height="36" alt="Runpod"><br>Runpod Pod ↗</a></td>
+    </tr>
+  </table>
+  <p><a href="guides/cloud.md">Single-GPU setup checklist</a> · <a href="docs/assets/cloud/NOTICES.md">Logo credits</a></p>
+</div>
+
 [![Qwen4 ContextLab interactive test and hardware plan](assets/site.png)](https://cwrising.github.io/Qwen4-ContextLab/)
 
 ## Study 02 · Single-GPU evaluation
