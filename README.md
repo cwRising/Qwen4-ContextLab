@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="docs/assets/logo.png" width="112" alt="ContextLab mark">
+  <img src="docs/assets/logo.png" width="94" alt="ContextLab mark">
   <h1>Qwen4 ContextLab</h1>
-  <p><strong>What does a correct, cited answer cost on a single GPU?</strong></p>
-  <p><a href="https://cwrising.github.io/Qwen4-ContextLab/">Interactive lab</a> · <a href="#quickstart">Quickstart</a> · <a href="plans/5090.json">Experiment matrix</a> · <a href="guides/budget.md">Compute plan</a></p>
+  <p><strong>What does it cost to find the right answer and cite the right source?</strong></p>
+  <p><a href="https://cwrising.github.io/Qwen4-ContextLab/">Interactive lab</a> · <a href="#quickstart">Quickstart</a> · <a href="research/protocol.pdf">Research brief</a> · <a href="plans/rtx-pro-6000.json">Experiment matrix</a> · <a href="guides/budget.md">Compute plan</a></p>
   <a href="https://github.com/cwRising/Qwen4-ContextLab/actions/workflows/checks.yml"><img src="https://github.com/cwRising/Qwen4-ContextLab/actions/workflows/checks.yml/badge.svg" alt="Checks"></a>
   <img alt="Status" src="https://img.shields.io/badge/study-pre--pilot-534ad7">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-2563eb">
@@ -10,13 +10,23 @@
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-182442"></a>
 </div>
 
-A model reads a thousand records. It returns the right number and cites the wrong station. A conventional answer check gives it full credit. **ContextLab gives it zero verified answers** and still charges the full run time.
+A model returns **427**. Two stations recorded that value. Only one matches the question. If the model cites the other station, answer-only grading misses the mistake.
 
-[![Interactive ContextLab homepage with an illustrated stack of research records](assets/site.png)](https://cwrising.github.io/Qwen4-ContextLab/)
+ContextLab tests **Qwen4-35B-A3B** on English and Chinese records with near-matching identifiers, conflicting readings and deliberately missing evidence. Every attempt consumes time. Only an exact answer with the correct source earns credit.
 
-**OpenScholar-1M** is our long-term research track for affordable, auditable document search. We want a small research group to be able to choose a memory configuration based on how often it retrieves usable evidence. The first experiment isolates one narrow skill, finding an exact value and its supporting record among similar English or Chinese entries.
+[![Qwen4 ContextLab interactive test and hardware plan](assets/site.png)](https://cwrising.github.io/Qwen4-ContextLab/)
 
-> **Pre-pilot** · The software generates cases, issues local requests and scores responses. The website uses hand-authored examples. No Qwen4 GPU measurements or sponsorships are claimed. A million-token evaluation is future work.
+## Study 02 · Single-GPU evaluation
+
+**Requested compute — 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB), 750 GPU-hours total.**
+
+The goal is to help researchers choose a context window and memory strategy based on what a usable citation costs. As the input grows, model weights, the attention cache and temporary buffers compete for the same 96 GB. We will compare three memory configurations on one device and report both the quality of the evidence and the cost of retrieving it.
+
+The **128K and 256K** windows account for 552 planned hours. These runs test whether the extra context helps the model find the correct record, how often a near match fools it and which settings exceed the available memory.
+
+[![Planned GPU-hours by context window. Matched trials use 720 hours, setup uses 10 hours and contingency has 20 hours.](assets/compute.png)](https://cwrising.github.io/Qwen4-ContextLab/#compute)
+
+> **Pre-pilot.** The 120-request pilot is part of the 14,400 planned requests. Timing allowances are estimates. The site uses illustrative data. Hardware measurements and funding are pending. See the [budget calculations and stop rules](guides/budget.md).
 
 ## Quickstart
 
@@ -52,22 +62,33 @@ Try swapping `S000001` for `S000002`. The answer stays correct, but the verified
 | Placement and cache | auto, host8, kv8 | Test CPU expert placement and quantized KV cache separately |
 | Records | English and Chinese, three target depths, 20% absent | Catch positional bias, near matches and guesses |
 | Sampling | 160 cases × 3 disjoint seed blocks per cell | Reuse the same cases across configurations |
-| Device | One RTX 5090, 32 GB | Bound the hardware question to one consumer GPU |
+| Device | One RTX PRO 6000 Blackwell Server Edition, 96 GB | Keep hardware and memory capacity fixed |
 
 The [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) describes the upstream model. We target the [ggml-org GGUF conversions](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) through [llama.cpp](https://github.com/ggml-org/llama.cpp). A supported context length does not guarantee that the weights, cache and scratch buffers fit a particular card.
 
-## Run one real trial
+## Run one hardware trial
 
 Use a CUDA build of `llama-server` that supports the model and the chosen cache profile. Review the command printed by `launch` before executing it in a separate terminal. The server may download multiple large shards. Pin model files, record their hashes and use `--model /path/to/first-shard.gguf` for a controlled run.
 
 ```bash
-python3 -m contextlab launch Q2_K-8192-auto
+python3 -m contextlab preflight\npython3 -m contextlab launch Q2_K-8192-auto
 # Once the matching server is running locally
 python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 1
-python3 -m contextlab report runs/results.jsonl --rate 0.70
+python3 -m contextlab report runs/results.jsonl --rate 1.50
 ```
 
-Run a single server slot. Restart the server with the matching flags when changing cells. The CLI defaults to one request and records each attempt before proceeding. Resume by using the same output path and tag. A different model build or tokenizer needs a new ledger.
+Run `preflight` on the inference host. It checks the GPU model, device count and reported memory using `nvidia-smi`. The example rate is illustrative. Replace it with the actual billed rate.\n\nRun a single server slot. Restart the server with the matching flags when changing cells. The CLI defaults to one request and records each attempt before proceeding. Resume by using the same output path and tag. A different model build or tokenizer needs a new ledger.
+
+## What earns credit?
+
+| Evidence in the records | Model reply | Verified | Correct abstention |
+|---|---|:---:|:---:|
+| Station C-18 recorded 427 in S02 | 427 · S02 | Yes | — |
+| Station C-18 recorded 427 in S02 | 427 · S03 | No | — |
+| Station C-18 recorded 427 in S02 | 412 · S02 | No | — |
+| Station C-18 is absent | UNKNOWN · NONE | No | Yes |
+
+[Try the examples](https://cwrising.github.io/Qwen4-ContextLab/#evidence) or [open a local results ledger](https://cwrising.github.io/Qwen4-ContextLab/#viewer). The web viewer processes files in your browser.
 
 ## The metric
 
@@ -97,7 +118,7 @@ flowchart LR
 Every completed prompt fit records the generator seed, record count and a SHA-256 digest. Rebuild the exact prompt without running inference. The command refuses to export it if the regenerated bytes differ.
 
 ```bash
-python3 -m contextlab replay runs/results.jsonl openscho-01/Q2_K-8192-auto/0/0 > prompt.txt
+python3 -m contextlab replay runs/results.jsonl openscho-02/Q2_K-8192-auto/0/0 > prompt.txt
 python3 analysis/load.py by_depth < runs/results.jsonl
 ```
 
@@ -115,14 +136,16 @@ The optional CUDA tool checks byte-search parity against a C reference. It does 
 ## Roadmap
 
 - [x] Deterministic bilingual generator, missing-source controls and strict grading
-- [x] Local HTTP harness, unit tests, cost model and browser viewer
+- [x] Local HTTP harness, unit tests, cost model and browser viewer\n- [x] Device preflight and window-by-window GPU-hour estimates
 - [ ] Publish a 120-request hardware pilot with full inference settings and allocation time
 - [ ] Measure feasible windows through 256K and report failed starts
 - [ ] Evaluate licensed scientific documents before exploring 512K and 1M
 
-## Compute and accountability
+## Reproducibility and acknowledgments
 
-Start with **120 pilot requests**. The full plan contains 30 cells and 14,400 requests including the pilot. A three-minute planning allowance per request plus setup and contingency yields a maximum of **800 RTX 5090 GPU-hours**. Longer windows are conditional on memory and observed cost. See the [budget and stop rules](guides/budget.md).
+The [study manifest](plans/rtx-pro-6000.json) drives the CLI and [interactive time budget](https://cwrising.github.io/Qwen4-ContextLab/#compute). Regenerate the website data with `python3 scripts/publish_plan.py`. CI checks that these estimates match. Planned releases include anonymized run logs, model file hashes, failed configurations and paired comparisons.
+
+OpenScholar-1M is the longer-term research direction. This study covers synthetic, single-record retrieval up to 256K. Scientific documents and million-token tests require separate validation.
 
 Maintained by [cwRising](https://github.com/cwRising). This is independent research, unaffiliated with the Qwen team. If Lium awards compute, we will credit Lium here and in all supported result releases. Code is distributed under [MIT](LICENSE). Upstream weights and tools retain their own licenses.
 

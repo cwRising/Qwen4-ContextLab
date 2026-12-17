@@ -1,37 +1,77 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath}
-\title{Measuring the Cost of a Supported Answer\\on a Single Consumer GPU}
-\author{cwRising \quad / \quad Qwen4 ContextLab}
-\date{Study design, version 0.1}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{helvet,graphicx,xcolor,booktabs,tabularx}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{101F3C}
+\definecolor{blue}{HTML}{304CCE}
+\definecolor{teal}{HTML}{006F70}
+\definecolor{pale}{HTML}{EDF4FE}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt}
+\linespread{1.10}
+\newcommand{\sectionhead}[2]{\par\vspace{7pt}{\bfseries\large\textcolor{blue}{#1}\quad #2}\par}
+\newcommand{\measure}[2]{\textcolor{blue}{\rule{#1mm}{4.8pt}}\quad #2}
 \begin{document}
-\maketitle
-\noindent
-We propose a controlled retrieval experiment over synthetic station logs.
-The target is the retest value of a named station and the exact identifier of
-its source. A near match differs by one suffix. One fifth of requests omit
-the station, testing whether a model can withhold an unsupported answer.
+\color{ink}
+\raisebox{-6pt}{\includegraphics[width=24pt]{../docs/assets/logo.png}}\hspace{6pt}
+{\bfseries\large Qwen4 \textcolor{blue}{ContextLab}}\hfill
+{\footnotesize\bfseries\textcolor{teal}{RESEARCH PROTOCOL \quad / \quad 0.2 \quad / \quad PRE-PILOT}}
+\par\vspace{8pt}
+{\fontsize{23}{26}\selectfont\bfseries What does a verified answer cost?\par}
+{\large Citation accuracy and inference cost across five context windows.\par}
+\vspace{4pt}
+\begingroup
+\setlength\fboxsep{9pt}
+\colorbox{ink}{\parbox{\dimexpr\linewidth-18pt}{\color{white}\textbf{1 $\times$ NVIDIA RTX PRO 6000 Blackwell Server Edition}\hfill 96 GB \qquad \textbf{750 GPU-hours}}}
+\endgroup
 
-\section*{Estimand}
-Let $a_i$ denote the presence of a target, $y_i$ its value and $s_i$ the
-source. Define $v_i=a_i\,\mathbf{1}[\hat y_i=y_i]\mathbf{1}[\hat s_i=s_i]$.
-Malformed or failed attempts receive $v_i=0$. For billed segments of length
-$h_j$ hours at price $p_j$ per hour we report
-\[
- R=\frac{\sum_i v_i}{\sum_i a_i}, \qquad
- C=\frac{\sum_j h_jp_j}{\sum_i v_i}.
-\]
-An empty denominator leaves that quantity undefined. Correct abstentions
-are reported separately. Costs include time lost to failed requests.
+\sectionhead{01}{Research question}
+When a model finds the right value in the wrong record, a value-only score misses the error.
+We will measure how often Qwen4-35B-A3B retrieves both a retest value and its correct
+source as the input grows. Holding the GPU fixed lets us compare memory placement,
+latency and cost on the same hardware. At 128K and 256K, we will check whether the model weights, working buffers and growing KV cache fit within 96 GB.
 
-\section*{Design}
-Cross two weight representations, five context windows and three placement
-or cache settings. Reuse 480 seeds per cell and require matching prompt
-hashes in a paired comparison. Start with 120 attempts on the two shortest
-windows. Stop before the 800 GPU-hour ceiling and report unreachable cells.
+\sectionhead{02}{Matched experiment}
+Cross two GGUF weight formats (Q2\_K and Q4\_K\_M) with three settings
+(automatic placement, partial CPU expert offload and an 8-bit KV cache) at each window.
+Each of the 30 configurations uses the same 480 seeds. Verify prompt hashes within
+each window. Record actual memory placement and preserve failures.
 
-\section*{Scope}
-This is a protocol without hardware results. Synthetic records isolate
-lookup and source selection. They cannot validate multi-document reasoning
-or establish a usable million-token context window.
+Use English and Chinese station logs with a near-match identifier. Place the target at
+10\%, 50\% or 90\% of the sequence. Remove the target in 20\% of trials to test abstention.
+
+\sectionhead{03}{Time allocation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+\textbf{Window} & \textbf{Requests} & \textbf{Seconds per trial} & \textbf{Planned GPU-hours} \\
+\midrule
+8K   & 2,880 & 30  & \measure{3.6}{24}\\
+32K  & 2,880 & 60  & \measure{7.2}{48}\\
+64K  & 2,880 & 120 & \measure{14.4}{96}\\
+128K & 2,880 & 240 & \measure{28.8}{192}\\
+256K & 2,880 & 450 & \measure{54}{360}\\
+\midrule
+\textbf{Total} & \textbf{14,400} & & \textbf{720 h} trials + \textbf{10 h} setup + \textbf{20 h} reserve\\
+\bottomrule
+\end{tabularx}
+
+The time allowances are estimates. Start with 120 requests at 8K and 32K inside the
+750 GPU-hour limit. Recalculate the forecast after each longer-window probe. Reduce
+matched blocks if necessary and mark infeasible configurations explicitly.
+
+\sectionhead{04}{Scoring and release}
+\textbf{Verified rate} equals the number of exact answer-and-source matches divided by all
+answerable attempts. Report correct abstentions separately. \textbf{Cost per verified answer}
+equals billed spend, including failures, divided by the number of verified answers.
+Zero verified answers leave the cost undefined.
+
+Publish configuration logs, prompt hashes, paired comparisons and observed costs.
+Synthetic retrieval cannot establish reasoning quality on scientific papers. The study
+has no hardware measurements yet.
+\vfill
+{\color{blue}\hrule}
+\vspace{5pt}
+\textbf{cwRising}\hfill github.com/cwRising/Qwen4-ContextLab \hfill Independent study
 \end{document}

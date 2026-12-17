@@ -32,18 +32,52 @@ def jobs(plan, cell, pilot=False):
 
 
 def summary(plan, pilot=False):
+    """Price each window separately. The pilot reuses the first full-study seeds."""
+    part = plan["pilot"] if pilot else plan
+    if plan["gpu_count"] != 1:
+        raise ValueError("Only one GPU is supported")
+    if (
+        not set(part["windows"]).issubset(plan["windows"])
+        or part["samples"] > plan["samples"]
+        or part["repeats"] > plan["repeats"]
+        or part["setup_hours"] > plan["setup_hours"]
+    ):
+        raise ValueError("Pilot must be a subset of the study")
+    windows = []
     group = list(cells(plan, pilot))
-    total = sum(1 for c, *_ in group for _ in jobs(plan, c, pilot))
-    hours = total * plan["seconds_per_trial"] / 3600
-    setup = 2 if pilot else plan["setup_hours"]
+    for n in part["windows"]:
+        count = (
+            sum(window == n for _, _, window, _ in group)
+            * part["repeats"]
+            * part["samples"]
+        )
+        allowance = plan["seconds_per_window"][str(n)]
+        if allowance <= 0 or count <= 0:
+            raise ValueError("Invalid window budget")
+        windows.append(
+            dict(
+                tokens=n,
+                requests=count,
+                seconds_per_trial=allowance,
+                hours=count * allowance / 3600,
+            )
+        )
+    hours = sum(w["hours"] for w in windows)
+    setup = part["setup_hours"]
     reserve = 0 if pilot else plan["reserve_hours"]
-    if hours + setup + reserve > plan["ceiling_hours"]:
+    total = hours + setup + reserve
+    if min(setup, reserve) < 0 or total > plan["ceiling_hours"]:
         raise ValueError("Planning ceiling exceeded")
     return dict(
+        gpu=plan["gpu"],
+        gpu_count=plan["gpu_count"],
+        memory_gb=plan["memory_gb"],
         cells=len(group),
-        requests=total,
+        requests=sum(w["requests"] for w in windows),
+        windows=windows,
         planned_measurement_hours=hours,
         setup_hours=setup,
         reserve_hours=reserve,
-        total_gpu_hours=hours + setup + reserve,
+        total_gpu_hours=total,
+        ceiling_hours=plan["ceiling_hours"],
     )

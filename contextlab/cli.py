@@ -4,6 +4,7 @@ import shlex
 from pathlib import Path
 
 from .corpus import build
+from .hardware import preflight
 from .plan import cells, read, summary
 from .replay import reconstruct
 from .runner import load, run
@@ -16,7 +17,7 @@ def main():
     cmds = p.add_subparsers(dest="command", required=True)
     for action in ("plan", "launch", "run"):
         cmd = cmds.add_parser(action)
-        cmd.add_argument("--plan", default="plans/5090.json")
+        cmd.add_argument("--plan", default="plans/rtx-pro-6000.json")
         cmd.add_argument("--pilot", action="store_true")
         if action == "plan":
             cmd.add_argument("--list", action="store_true")
@@ -35,6 +36,10 @@ def main():
             )
             cmd.add_argument("--limit", type=int, default=1)
             cmd.add_argument("--seconds", type=int, default=1800)
+    check = cmds.add_parser(
+        "preflight", help="Check the target host without starting a model"
+    )
+    check.add_argument("--plan", default="plans/rtx-pro-6000.json")
     d = cmds.add_parser("demo")
     d.add_argument("--seed", type=int, default=0)
     d.add_argument("--response")
@@ -51,7 +56,12 @@ def main():
 
         sys.stdout.buffer.write(reconstruct(load(a.ledger), a.trial_id))
         return
-    if a.command == "demo":
+    if a.command == "preflight":
+        try:
+            result = preflight(read(a.plan))
+        except (ValueError, RuntimeError) as exc:
+            p.error(str(exc))
+    elif a.command == "demo":
         task = build(a.seed, 6)
         result = (
             task.record()

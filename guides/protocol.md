@@ -1,5 +1,7 @@
 # OpenScholar-1M · pilot protocol
 
+**Target** — 1 × NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB). The study shares a [750 GPU-hour ceiling](budget.md) across all 30 configurations. Allocation and run time are prospective.
+
 ## Primary question
 
 At a fixed context capacity, which feasible configuration minimizes the cost of an answer supported by the correct record? Compare the two GGUF quantizations first within the same placement profile. Then compare placement profiles within each quantization. Report quality and cost together so that cheap guesses are visible.

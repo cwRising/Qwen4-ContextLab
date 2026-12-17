@@ -1,27 +1,42 @@
-# Compute request · one RTX 5090
+# Compute request · 750 GPU-hours
 
-**Proposed ceiling of 800 GPU-hours. No award or paid run is claimed.**
-The request is for one 32 GB card at a time. It does not include an additional allocation for a 4090. The project is maintained under [cwRising](https://github.com/cwRising). The public [history](https://github.com/cwRising/Qwen4-ContextLab/commits/main/) and a fresh challenge posted by the maintainer can support ownership review.
+**One NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB) for up to 750 GPU-hours.** The request covers the entire study, including setup and recovery. The hardware pilot is pending.
 
-| Work | Basis | GPU-hours |
-|---|---|---:|
-| Setup and environment checks | Includes up to 2 h for the pilot | 20 |
-| Matched trials | 14,400 requests × 180 s / 3,600 | 720 |
-| Faults, reruns and validation | Reserve, used only if needed | 60 |
-| **Total** | **Hard study ceiling** | **800** |
+[Interactive breakdown](https://cwrising.github.io/Qwen4-ContextLab/#compute) · [Machine-readable plan](../plans/rtx-pro-6000.json) · [One-page brief](../research/protocol.pdf)
 
-The 180 seconds are a planning assumption. At an illustrative $0.70 per hour the full ceiling would cost $560 before other charges. Check current prices and grant conditions separately. No code in this repository rents hardware or controls your billing account.
+## Why this GPU?
 
-## Pilot first
+We want to determine when a growing attention cache changes the cost of an exact citation. At long windows, the cache competes with the model weights and working buffers. A single [96 GB Blackwell GPU](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/) gives us room to compare automatic layer placement, partial CPU expert offload and an 8-bit KV cache without introducing a second device or GPU-to-GPU transfers.
 
-Run 10 samples in each of 12 cells covering 8K and 32K, both weights and all three profiles. Budget 6 hours for 120 attempts plus 2 for setup. These are the first jobs of the full manifest. Keep the same ledger, build and model revisions to avoid duplicate charges. If the build changes, preserve the old costs and start a separate ledger.
+Memory capacity alone does not establish feasibility. We will log the actual layer split, memory use, prompt token count and any context shifts. Report unsupported or out-of-memory runs alongside successful ones.
 
-Before scaling, record actual provisioned seconds and extrapolate from time per cell. Probe each longer window once before committing to a sweep. Drop infeasible cells with a reason. If the projected total exceeds the remaining budget, reduce matched repetitions across comparable cells and report the reduced sample size. A failed feasibility probe is a result.
+## How the hours add up
 
-## Accounting
+Each window contains two weight formats × three inference profiles × 160 cases × three seed blocks. This yields 2,880 requests per window. The per-request allowances are planning assumptions for a sequential run, including prompt preparation and generation. They need calibration on the actual host.
 
-Charge time from allocation through release, including setup, crashes, rejected inputs and reruns. Keep provider timestamps separately. The CLI's time flag only checks before starting a trial. It cannot stop a rental. Set a provider-side limit if available, monitor the clock and release the host before the cap. Report extra seconds as total allocated time minus summed ledger time for sequential execution.
+| Context | Requests | Assumed seconds per request | Planned GPU-hours |
+|---|---:|---:|---:|
+| 8K | 2,880 | 30 | 24 |
+| 32K | 2,880 | 60 | 48 |
+| 64K | 2,880 | 120 | 96 |
+| 128K | 2,880 | 240 | 192 |
+| 256K | 2,880 | 450 | 360 |
+| **Matched trials** | **14,400** | | **720** |
+| Host setup, model loading and validation | | | 10 |
+| Recovery, reruns and cross-checks | | | 20 |
+| **Total ceiling** | | | **750** |
 
-## Attribution
+The two longest windows account for 552 hours. At those lengths we will test whether the added context preserves source accuracy at an acceptable cost. Unused reserve stays unused. Reproduce the table from the repository root with `python3 -m contextlab plan`.
 
-If Lium provides compute, the README, public measurements and resulting technical note will acknowledge Lium and identify the supported GPU and hours. Until then, [Lium Grants](https://lium.io/grants) is a prospective funding source only.
+## Pilot and stop rules
+
+1. Start with 120 requests across 12 configurations. Allocate 60 requests × 30 seconds at 8K and 60 × 60 seconds at 32K, plus 30 minutes for initial checks. These **two hours are included** in the total.
+2. Preserve the manifest, build, model hashes and ledger when expanding the run. The pilot IDs form a subset of the full task list. A change of build requires a separate ledger and the earlier costs still count.
+3. Probe each longer configuration before committing to its full batch. Estimate remaining time from observed seconds per request, planned counts and remaining setup work. If the forecast exceeds the balance, reduce matched seed blocks and report the reduced sample size.
+4. Track wall time from allocation to release, including crashes, setup and unsuccessful attempts. Stop before the 750 GPU-hour ceiling, with time left for shutdown. The CLI checks its time flag only before starting a request. It cannot release a rental.
+
+## What will be published
+
+The release will pair the exact model and runtime revisions with verified-answer rates, correct abstentions, failed starts, observed memory use, p95 latency and spend per verified answer. Include provider billing intervals and reconcile them against the sequential ledger. Illustrative rates in the examples are separate from this GPU-hour request.
+
+[cwRising](https://github.com/cwRising) maintains the [project](https://github.com/cwRising/Qwen4-ContextLab). See the [commit history](https://github.com/cwRising/Qwen4-ContextLab/commits/main/) for changes to the plan. If [Lium](https://lium.io/grants) provides compute, we will credit Lium in the README, public results and technical report and identify the supported runs.

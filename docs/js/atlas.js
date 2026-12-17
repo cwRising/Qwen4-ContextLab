@@ -54,9 +54,9 @@
  for(let i=3;i>0;i--)dot(sx,sy,i*12,'#c8fff840');
  dot(sx,sy,9,'#fff');dot(sx,sy,5,'#00a9a1');
  line(sx,sy-10,sx,64,'#057082',1.25);line(sx,64,270,64,'#057082',1.25);
- g.fillStyle='#0b2845';g.beginPath();g.roundRect(115,45,156,38,8);g.fill();
- g.font='bold 13px monospace';g.fillStyle='#72ffdf';g.fillText('✓',130,69);
- g.fillStyle='#fff';g.fillText('SOURCE S0007',151,69);
+ g.fillStyle='#0b2845';g.beginPath();g.roundRect(103,45,168,38,8);g.fill();
+ g.font='bold 13px monospace';g.fillStyle='#72ffdf';g.fillText('✓',118,69);
+ g.fillStyle='#fff';g.fillText('SOURCE S000011',139,69);
  g.font='12px monospace';g.fillStyle='#354c87';
  g.fillText('01',45,432);g.fillText('N',612,258);
 })();

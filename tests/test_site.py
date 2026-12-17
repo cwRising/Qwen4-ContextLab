@@ -36,3 +36,31 @@ class Site(unittest.TestCase):
             Path("examples/mock.jsonl").read_bytes(),
             Path("docs/assets/mock.jsonl").read_bytes(),
         )
+
+    def test_manifest_sync(self):
+        from contextlab.plan import read, summary
+        from scripts.publish_plan import render
+
+        plan = read("plans/rtx-pro-6000.json")
+        self.assertEqual(Path("docs/js/plan.js").read_text(), render())
+        budget = summary(plan)
+        for name in (
+            "docs/index.html",
+            "README.md",
+            "guides/budget.md",
+            "guides/protocol.md",
+            "research/protocol.tex",
+        ):
+            page = Path(name).read_text()
+            with self.subTest(name=name):
+                self.assertIn(budget["gpu"], page)
+                self.assertIn(f"{budget['ceiling_hours']} GPU-hour", page)
+                self.assertIn(f"{budget['memory_gb']} GB", page)
+        for window in budget["windows"]:
+            row = "| {}K | {:,} | {} | {:g} |".format(
+                window["tokens"] // 1024,
+                window["requests"],
+                window["seconds_per_trial"],
+                window["hours"],
+            )
+            self.assertIn(row, Path("guides/budget.md").read_text())

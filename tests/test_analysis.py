@@ -21,8 +21,9 @@ class Analysis(unittest.TestCase):
 
     def test_offers(self):
         a = dict(
-            gpu_model="RTX 5090",
-            price_per_gpu_hour=0.55,
+            gpu_model="RTX PRO 6000 Blackwell Server Edition",
+            gpu_memory_gb=96,
+            price_per_gpu_hour=1.5,
             available_now=True,
             available_gpu_count=3,
             min_rentable_gpu_count=1,

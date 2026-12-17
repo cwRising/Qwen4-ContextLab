@@ -55,7 +55,7 @@ class Runner(unittest.TestCase):
 
     def batch(self, limit, pilot=True, tag="test"):
         return run(
-            read("plans/5090.json"),
+            read("plans/rtx-pro-6000.json"),
             "Q2_K-8192-auto",
             self.server,
             self.path,

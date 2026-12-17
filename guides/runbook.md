@@ -5,20 +5,22 @@
 ```bash
 python3 -m contextlab plan --pilot
 bash scripts/pilot.sh
-python3 -m contextlab report examples/mock.jsonl --rate 0.70
+python3 -m contextlab report examples/mock.jsonl --rate 1.50
 python3 analysis/load.py by_cell < examples/mock.jsonl
 ```
 
-The pilot script prints launch and client commands. They run in different terminals. The example file is a synthetic parser fixture. For an isolated CLI preview, build `docker build -t contextlab .` and run `docker run --rm contextlab demo`. The container contains only the client. It does not install a model or inference server.
+The $1.50 rate is an example. Use the observed rate for your own reports. The pilot script prints launch and client commands. They run in different terminals. The example file is a synthetic parser fixture. For an isolated CLI preview, build `docker build -t contextlab .` and run `docker run --rm contextlab demo`. The container contains only the client. It does not install a model or inference server.
 
 ## Hardware session
 
-Use a Linux host with adequate disk, CPU RAM and a single 32 GB NVIDIA RTX 5090. Check the required host resources against your chosen shards before renting. The optional `python3 scripts/offers.py` queries the [public Lium feed](https://docs.lium.io/developers/public-nodes-feed). Verify availability, machine terms, CPU and actual rates independently.
+Use a Linux host with adequate disk, CPU RAM and one NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB). Check the required host resources against your chosen shards before renting. The optional `python3 scripts/offers.py` queries the [public Lium feed](https://docs.lium.io/developers/public-nodes-feed). Verify availability, machine terms, CPU and actual rates independently.
+
+The [compute plan](budget.md) sets a 750 GPU-hour ceiling for the entire study. Use `python3 -m contextlab preflight` on the inference host before starting. This optional diagnostic uses `nvidia-smi` to verify a single visible device and the exact model. It flags device memory below 90% of nominal capacity to allow for memory reserved by the system. An unsuccessful check needs investigation before reporting any run under this hardware label.
 
 Build [llama.cpp](https://github.com/ggml-org/llama.cpp) with CUDA support and a revision supporting the Qwen4 MoE architecture. Make sure `llama-server` is on your PATH. Check `llama-server --help` for supported flags. Record a commit SHA, all model file hashes and the actual chat template. If a feature is unavailable, mark that cell unsupported.
 
 ```bash
-mkdir -p runs
+mkdir -p runs\npython3 -m contextlab preflight > runs/hardware.json
 bash scripts/snapshot.sh models/*.gguf > runs/environment.txt
 bash scripts/monitor.sh > runs/telemetry.csv
 ```
@@ -35,10 +37,10 @@ Once ready, run one request. Compare the server log to the intended cell. The cl
 ```bash
 python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 1
 python3 -m contextlab run Q2_K-8192-auto --pilot --tag pilot-v1 --limit 9
-python3 -m contextlab report runs/results.jsonl --rate 0.70
+python3 -m contextlab report runs/results.jsonl --rate 1.50
 ```
 
-Use the other cells printed by `bash scripts/pilot.sh` one at a time. Shut down the previous server before starting the next. Preserve the run tag and plan when promoting an unchanged pilot to a full run. The same cell with `--limit 480` without `--pilot` skips recorded IDs. The default 1,800-second soft time limit can stop a batch before the requested count. Resume only after checking the allocation clock.
+Use the other cells printed by `bash scripts/pilot.sh` one at a time. Shut down the previous server before starting the next. Preserve the run tag and plan when promoting an unchanged pilot to a full run. The same cell with `--limit 480` without `--pilot` skips recorded IDs. The default 30-minute soft time limit can stop a batch before the requested count. Resume only after checking the allocation clock.
 
 ## Failure recovery
 

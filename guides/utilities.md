@@ -16,7 +16,7 @@ python3 -m contextlab plan --list | ./build/shard -parts 3 -index 0
 
 ### CUDA parity check
 
-With CUDA Toolkit 13 and a compatible driver, compile for the RTX 5090 and compare the byte search against the C implementation.
+With CUDA Toolkit 13 and a compatible driver, compile for the [RTX PRO 6000 Blackwell Server Edition (compute capability 12.0)](https://developer.nvidia.com/cuda/gpus) and compare the byte search against the C implementation.
 
 ```bash
 make cuda ARCH=sm_120

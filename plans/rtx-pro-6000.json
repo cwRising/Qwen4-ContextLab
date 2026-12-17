@@ -1,0 +1,27 @@
+{
+  "study": "openscho-02",
+  "model": "ggml-org/Qwen4-35B-A3B-GGUF",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_count": 1,
+  "memory_gb": 96,
+  "quantizations": ["Q2_K", "Q4_K_M"],
+  "windows": [8192, 32768, 65536, 131072, 262144],
+  "profiles": {
+    "auto": ["-ngl", "auto"],
+    "host8": ["-ngl", "auto", "--n-cpu-moe", "8"],
+    "kv8": ["-ngl", "auto", "-fa", "on", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0"]
+  },
+  "samples": 160,
+  "repeats": 3,
+  "pilot": {"windows": [8192, 32768], "samples": 10, "repeats": 1, "setup_hours": 0.5},
+  "seconds_per_window": {
+    "8192": 30,
+    "32768": 60,
+    "65536": 120,
+    "131072": 240,
+    "262144": 450
+  },
+  "setup_hours": 10,
+  "reserve_hours": 20,
+  "ceiling_hours": 750
+}
